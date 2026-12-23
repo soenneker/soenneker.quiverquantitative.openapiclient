@@ -1,0 +1,5174 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Quiver API",
+    "description": "Tap into the power of alternative data",
+    "contact": {
+      "name": "Us: info@quiverquant.com",
+      "email": "info@quiverquant.com"
+    },
+    "license": {
+      "name": "Terms of Service",
+      "url": "https://www.quiverquant.com/termsofservice/"
+    },
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "https://api.quiverquant.com"
+    }
+  ],
+  "paths": {
+    "/beta/live/congresstrading": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Live Congress Trading",
+        "description": "Returns the most recent transactions by members of U.S. Congress.",
+        "operationId": "LiveCongresstradingRetrieve",
+        "parameters": [
+          {
+            "name": "normalized",
+            "in": "query",
+            "description": "Normalize representative/senator names",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "representative",
+            "in": "query",
+            "description": "Congressperson\u0027s name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveCongressViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/congresstrading/{ticker}": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Historical Congress Trading",
+        "description": "Returns all the stock transactions by members of U.S. Congress involving the given ticker.",
+        "operationId": "HistoricalCongresstradingRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalCongressViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/bulk/congresstrading": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Bulk Congress Trading",
+        "description": "Returns the full history of transactions by members of U.S. Congress.",
+        "operationId": "BulkCongresstradingRetrieve",
+        "parameters": [
+          {
+            "name": "bioguide_id",
+            "in": "query",
+            "description": "Congressperson\u0027s BioGuide id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "nonstock",
+            "in": "query",
+            "description": "Include non-stock transactions",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "normalized",
+            "in": "query",
+            "description": "Normalize representative/senator names",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "representative",
+            "in": "query",
+            "description": "Congressperson\u0027s name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "API Version, one of V1 or V2",
+            "schema": {
+              "type": "string",
+              "default": "V1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllCongressViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/housetrading": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Recent House Trading",
+        "description": "Returns the most recent transactions by U.S. Representatives.",
+        "operationId": "LiveHousetradingRetrieve",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Congressperson\u0027s name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "options",
+            "in": "query",
+            "description": "Include options with trading data",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentHouseViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/housetrading/{ticker}": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Historical House Trading",
+        "description": "Returns all the stock transactions by U.S. Representatives involving the given ticker.",
+        "operationId": "HistoricalHousetradingRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalHouseViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/senatetrading": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Recent Senate Trading",
+        "description": "Returns the most recent transactions by U.S. Senators.",
+        "operationId": "LiveSenatetradingRetrieve",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "description": "Congressperson\u0027s name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "options",
+            "in": "query",
+            "description": "Include options with trading data",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentSenateViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/senatetrading/{ticker}": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Historical Senate Trading",
+        "description": "Returns all the stock transactions by U.S. Senators involving the given ticker.",
+        "operationId": "HistoricalSenatetradingRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalSenateViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/congress_stock_holdings": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Live Congress Stock Holdings",
+        "description": "Returns estimate of current stock holdings of members of U.S. Congress. Use the bioguide_id, ticker, and sort_by_holding parameters to filter and sort the results.",
+        "operationId": "LiveCongressStockHoldingsRetrieve",
+        "parameters": [
+          {
+            "name": "bioguide_id",
+            "in": "query",
+            "description": "Congressperson\u0027s BioGuide id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by_holding",
+            "in": "query",
+            "description": "Sort portfolio holdings by current holding amount (descending). Accepted values: true (sort by current holding), false (sort by allocation).",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveCongressStockHoldingsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/congress/politicians": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Live Congress Politicians",
+        "description": "Returns currently active congress members with their trading stats (trade count, estimated trade volume) and live net worth. Defaults to active members only. Use chamber, party, and state filters to narrow results.",
+        "operationId": "LiveCongressPoliticiansRetrieve",
+        "parameters": [
+          {
+            "name": "chamber",
+            "in": "query",
+            "description": "Filter by congressional chamber: house or senate (case-insensitive)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "description": "Filter by active/inactive status. Defaults to true for the live endpoint (only active members). Set to false to include all members.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "party",
+            "in": "query",
+            "description": "Filter by party affiliation: Democratic, Republican, or Independent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Filter by US state (full name, e.g. California, Texas, New York)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "volume_method",
+            "in": "query",
+            "description": "Method to estimate trade volume from disclosed amount ranges (e.g. \u0027$1,001 - $15,000\u0027). Accepted values: range_start (lower bound), average (midpoint, default), range_end (upper bound).",
+            "schema": {
+              "type": "string",
+              "default": "average"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveCongressPoliticiansResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/bulk/congress/politicians": {
+      "get": {
+        "tags": [
+          "Congress"
+        ],
+        "summary": "Bulk Congress Politicians",
+        "description": "Returns a paginated list of all congress members and FEC-registered candidates with trading stats and net worth. Includes both seated members and candidates by default. Results can be sorted by name, trade count, trade volume, or net worth.",
+        "operationId": "BulkCongressPoliticiansRetrieve",
+        "parameters": [
+          {
+            "name": "chamber",
+            "in": "query",
+            "description": "Filter by congressional chamber: house or senate (case-insensitive)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_candidates",
+            "in": "query",
+            "description": "Include FEC-registered candidates who are not current congress members. Defaults to true. Set to false to return only seated members.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "is_active",
+            "in": "query",
+            "description": "Filter by active/inactive status. Defaults to true for the live endpoint (only active members). Set to false to include all members.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "party",
+            "in": "query",
+            "description": "Filter by party affiliation: Democratic, Republican, or Independent",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "description": "Sort field for results. Accepted values: name (alphabetical, ascending), trade_count (descending), trade_volume (descending), net_worth (descending).",
+            "schema": {
+              "type": "string",
+              "default": "name"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Filter by US state (full name, e.g. California, Texas, New York)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "volume_method",
+            "in": "query",
+            "description": "Method to estimate trade volume from disclosed amount ranges (e.g. \u0027$1,001 - $15,000\u0027). Accepted values: range_start (lower bound), average (midpoint, default), range_end (upper bound).",
+            "schema": {
+              "type": "string",
+              "default": "average"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkCongressPoliticiansResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/bulk/trumpstocktrades": {
+      "get": {
+        "tags": [
+          "Trump trades"
+        ],
+        "summary": "Bulk Trump Stock Trades",
+        "description": "Returns recent stock transactions made by Donald Trump. Default page size is 200.",
+        "operationId": "BulkTrumpstocktradesRetrieve",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrumpStockTradesResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/insiders": {
+      "get": {
+        "tags": [
+          "Insiders and institutions"
+        ],
+        "summary": "Live Insider Trading",
+        "description": "Returns recent insider transactions.",
+        "operationId": "LiveInsidersRetrieve",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit_codes",
+            "in": "query",
+            "description": "Limit codes for form4 search",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uploaded",
+            "in": "query",
+            "description": "Date the transaction was uploaded, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Form4ResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/sec13f": {
+      "get": {
+        "tags": [
+          "Insiders and institutions"
+        ],
+        "summary": "Live SEC13F",
+        "description": "Returns static portfolio holdings at specific filing periods.",
+        "operationId": "LiveSec13FRetrieve",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "description": "Owner for SEC13F Search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "Period for SEC13F Search",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "today",
+            "in": "query",
+            "description": "Search today\u0027s data for WSB search",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sec13FResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/sec13fchanges": {
+      "get": {
+        "tags": [
+          "Insiders and institutions"
+        ],
+        "summary": "Live SEC13F Changes",
+        "description": "Returns static portfolio holdings at specific filing periods.",
+        "operationId": "LiveSec13FchangesRetrieve",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "mobile",
+            "in": "query",
+            "description": "Mobile response",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "most_recent",
+            "in": "query",
+            "description": "Restrict results to most recent report period only",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "description": "Owner for SEC13F Search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "Period for SEC13F Search",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "show_new_funds",
+            "in": "query",
+            "description": "Include funds filing for the first time in results",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "today",
+            "in": "query",
+            "description": "Search today\u0027s data for WSB search",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sec13FChangesResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/topshareholders/{ticker}": {
+      "get": {
+        "tags": [
+          "Insiders and institutions"
+        ],
+        "summary": "Live Top Shareholders",
+        "description": "Returns the top shareholders for a specific ticker, including both direct and derivative holdings.",
+        "operationId": "LiveTopshareholdersRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveTopShareholdersResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/historical/executivecompensation/{ticker}": {
+      "get": {
+        "tags": [
+          "Insiders and institutions"
+        ],
+        "summary": "Historical Executive Compensation",
+        "description": "Returns historical executive compensation data for a specific ticker. Paginated with a default of 200 results per page.",
+        "operationId": "HistoricalExecutivecompensationRetrieve",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalExecCompResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/govcontracts": {
+      "get": {
+        "tags": [
+          "Government contracts"
+        ],
+        "summary": "Recent Gov Contracts",
+        "description": "Returns last quarter\u0027s government contract amounts for all companies.",
+        "operationId": "LiveGovcontractsRetrieve",
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentGovContractsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/govcontractsall": {
+      "get": {
+        "tags": [
+          "Government contracts"
+        ],
+        "summary": "Recent Gov Contracts All",
+        "description": "Returns recently announced contracts across all companies.",
+        "operationId": "LiveGovcontractsallRetrieve",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentGovContractsAllResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/govcontracts/{ticker}": {
+      "get": {
+        "tags": [
+          "Government contracts"
+        ],
+        "summary": "Historical Gov Contracts",
+        "description": "Returns historical quarterly government contracts amounts for the given ticker.",
+        "operationId": "HistoricalGovcontractsRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalGovContractsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/govcontractsall/{ticker}": {
+      "get": {
+        "tags": [
+          "Government contracts"
+        ],
+        "summary": "Historical Gov Contracts All",
+        "description": "Returns historical government contracts for the given ticker.",
+        "operationId": "HistoricalGovcontractsallRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalGovContractsAllResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/lobbying": {
+      "get": {
+        "tags": [
+          "Lobbying and donations"
+        ],
+        "summary": "Live Lobbying",
+        "description": "Returns the most recent lobbying spending instances across all companies.",
+        "operationId": "LiveLobbyingRetrieve",
+        "parameters": [
+          {
+            "name": "all",
+            "in": "query",
+            "description": "Select all records",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TodayLobbyingResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/lobbying/{ticker}": {
+      "get": {
+        "tags": [
+          "Lobbying and donations"
+        ],
+        "summary": "Historical Lobbying",
+        "description": "Returns all lobbying spending instances for the given ticker.",
+        "operationId": "HistoricalLobbyingRetrieve",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Query to match specific issue or summary",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "queryTicker",
+            "in": "query",
+            "description": "Ticker for searchall view",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalLobbyingResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/revolvingdoor": {
+      "get": {
+        "tags": [
+          "Lobbying and donations"
+        ],
+        "summary": "Revolving Door Lobbyists",
+        "description": "Returns lobbyists with prior government service (the \u0022revolving door\u0022) listed on lobbying filings for publicly traded companies, newest first. Each row is one lobbyist on one filing, with the covered government positions they disclosed. Optional \u0060ticker\u0060 filters to one company and \u0060date_from\u0060 / \u0060date_to\u0060 (YYYYMMDD) bound the filing posted date; results are paginated via \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 1000).",
+        "operationId": "LiveRevolvingdoorRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevolvingDoorResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/bulk/corporatedonors": {
+      "get": {
+        "tags": [
+          "Lobbying and donations"
+        ],
+        "summary": "Bulk Corporate Donors",
+        "description": "Returns a paginated bulk of all PAC donations to politicians. Filter by ticker, bioguide ID, election cycle, or FEC transaction type code. Ordered by most recent transaction date.",
+        "operationId": "BulkCorporatedonorsRetrieve",
+        "parameters": [
+          {
+            "name": "bioguide_id",
+            "in": "query",
+            "description": "Congressperson\u0027s BioGuide id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cycle",
+            "in": "query",
+            "description": "Filter donors by election cycle (e.g., 2024)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transaction_tp",
+            "in": "query",
+            "description": "Filter by FEC transaction type code (e.g. 24K = contribution to candidate, 24E = independent expenditure). See FEC transaction type codes for full list.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkCorporateDonorsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/corporatedonors/{ticker}": {
+      "get": {
+        "tags": [
+          "Lobbying and donations"
+        ],
+        "summary": "Historical Corporate Donors by Ticker",
+        "description": "Returns all PAC (Political Action Committee) donations from a company to politicians, filtered by stock ticker. Includes donor committee name, transaction amount, date, cycle, and transaction type. Paginated with a default of 500 results per page.",
+        "operationId": "HistoricalCorporatedonorsRetrieve",
+        "parameters": [
+          {
+            "name": "bioguide_id",
+            "in": "query",
+            "description": "Congressperson\u0027s BioGuide id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cycle",
+            "in": "query",
+            "description": "Filter donors by election cycle (e.g., 2024)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalCorporateDonorsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/dailyprices/{ticker}": {
+      "get": {
+        "tags": [
+          "Market data"
+        ],
+        "summary": "Historical Daily Prices",
+        "description": "Returns daily end-of-day equity prices (open, high, low, close, volume) for the given ticker, newest first, from 2014 onward. Includes split- and dividend-adjusted prices and any corporate actions (dividends, splits, ticker changes) effective on each date. Optional \u0060date_from\u0060 / \u0060date_to\u0060 (YYYYMMDD) bound the date range; results are paginated via \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 5000).",
+        "operationId": "HistoricalDailypricesRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalDailyPricesResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/offexchange": {
+      "get": {
+        "tags": [
+          "Market data"
+        ],
+        "summary": "Live Off-Exchange",
+        "description": "Returns yesterday\u0027s off-exchange activity across all companies, ordered by DP total descending. Paginated via \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 20000); a page past the end returns an empty list.",
+        "operationId": "LiveOffexchangeRetrieve",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TodayDpViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/historical/offexchange/{ticker}": {
+      "get": {
+        "tags": [
+          "Market data"
+        ],
+        "summary": "Historical Off-Exchange",
+        "description": "Returns daily historical off-exchange activity for the given ticker. Optional \u0060date\u0060 (YYYYMMDD) restricts the response to that exact calendar date; non-trading dates return an empty list.",
+        "operationId": "HistoricalOffexchangeRetrieve",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalDpViewResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/polymarkettrades": {
+      "get": {
+        "tags": [
+          "Market data"
+        ],
+        "summary": "Polymarket Top Trades",
+        "description": "Returns Polymarket trades flagged as large or unusual bets. Sports-market trades are excluded by default.",
+        "operationId": "LivePolymarkettradesRetrieve",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "description": "Date, formatted as YYYYMMDD",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_sports_markets",
+            "in": "query",
+            "description": "Include trades on sports markets in the results (excluded by default)",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "proxy_wallet",
+            "in": "query",
+            "description": "Filter to trades from this trader\u0027s wallet address",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "description": "Filter to trades on the Polymarket market with this slug",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "description": "Sort results by: trade_time or estimated_amount",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "description": "Sort direction: asc or desc",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolymarketTopTradesResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/allpatents": {
+      "get": {
+        "tags": [
+          "Patents"
+        ],
+        "summary": "Recent Patents",
+        "description": "Returns patents granted recently, max 30 day range.",
+        "operationId": "LiveAllpatentsRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentPatentsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/historical/allpatents/{ticker}": {
+      "get": {
+        "tags": [
+          "Patents"
+        ],
+        "summary": "Historical Patents",
+        "description": "Returns patents granted to the given ticker.",
+        "operationId": "HistoricalAllpatentsRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoricalPatentsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/patentdrift": {
+      "get": {
+        "tags": [
+          "Patents"
+        ],
+        "summary": "Patent Drift",
+        "description": "Returns historical patent drift data for all tickers.",
+        "operationId": "LivePatentdriftRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "latest",
+            "in": "query",
+            "description": "Fetch latest results",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatentDriftResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/patentmomentum": {
+      "get": {
+        "tags": [
+          "Patents"
+        ],
+        "summary": "Patent Momentum",
+        "description": "Returns historical patent momentum data for all tickers.",
+        "operationId": "LivePatentmomentumRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "latest",
+            "in": "query",
+            "description": "Fetch latest results",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatentMomentumResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/warnnotices": {
+      "get": {
+        "tags": [
+          "Company data"
+        ],
+        "summary": "WARN Notices (Layoffs)",
+        "description": "Returns WARN Act notices (advance notice of mass layoffs and plant closures that employers must file with states) for publicly traded companies, newest first. Each row is one notice, with the employer, location, number of employees affected, and notice and effective dates. \u0060FirstSeen\u0060 is when Quiver first collected the notice, for point-in-time use. Optional \u0060ticker\u0060 filters to one company, \u0060state\u0060 to one state (two-letter code), and \u0060date_from\u0060 / \u0060date_to\u0060 (YYYYMMDD) bound the notice date; results are paginated via \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 1000).",
+        "operationId": "LiveWarnnoticesRetrieve",
+        "parameters": [
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Date to query from in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Date to query to in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Two-letter US state code, e.g. CA",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WarnNoticesResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/appratings": {
+      "get": {
+        "tags": [
+          "Company data"
+        ],
+        "summary": "App Ratings",
+        "description": "Returns the last week of app ratings data.",
+        "operationId": "LiveAppratingsRetrieve",
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppRatingResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/quivernews": {
+      "get": {
+        "tags": [
+          "Company data"
+        ],
+        "summary": "Live Quiver News",
+        "description": "Returns recent news articles from Quiver News. Paginated with a default of 30 results per page. Can be filtered by ticker.",
+        "operationId": "LiveQuivernewsRetrieve",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveQuiverNewsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** Trader or above. A Hobbyist plan gets a \u0060403\u0060 from this endpoint. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "Trader"
+          }
+        }
+      }
+    },
+    "/beta/live/earningsdistortionscores/{ticker}": {
+      "get": {
+        "tags": [
+          "New Constructs"
+        ],
+        "summary": "Earnings Distortion Scores",
+        "description": " Access New Constructs\u0027 detailed ratings for stocks, ETFs, and mutual funds.\n\nRatings are derived from proprietary analysis of SEC filings and cover Overall Risk/Reward, Economic vs. Reported EPS, ROIC, FCF Yield, Price-to-Economic Book Value, Growth Appreciation Period (GAP), Portfolio quality, Total Annual Costs, and Cash Allocation.\n\nData is updated daily. ",
+        "operationId": "LiveEarningsdistortionscoresRetrieve",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Ticker for any given stock, ETF, or mutual fund",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EarningsDistortionScoresResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** a New Constructs subscription, sold separately from the Quiver API plans. See [Plans and data access](/plans-and-access).",
+          "metadata": {
+            "tag": "New Constructs"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AppRating": {
+        "title": "AppRating",
+        "required": [
+          "Ticker",
+          "App",
+          "Created",
+          "Publisher",
+          "Rating",
+          "Count",
+          "Time"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker of app\u0027s publisher"
+          },
+          "App": {
+            "title": "App",
+            "type": "string",
+            "description": "App\u0027s title"
+          },
+          "Created": {
+            "title": "Created",
+            "type": "string",
+            "description": "Initial publication date of app",
+            "format": "date-time"
+          },
+          "Publisher": {
+            "title": "Publisher",
+            "type": "string",
+            "description": "Full name of app\u0027s publisher"
+          },
+          "Rating": {
+            "title": "Rating",
+            "type": "number",
+            "description": "Average rating (on a 0-5 scale) of app"
+          },
+          "Count": {
+            "title": "Count",
+            "type": "integer",
+            "description": "Total number of reviews of app"
+          },
+          "Time": {
+            "title": "Time",
+            "type": "string",
+            "description": "Time that this row of ratings data was scraped",
+            "format": "date-time"
+          }
+        },
+        "description": "Base pydantic model used to hold standard config."
+      },
+      "CongressStockHolding": {
+        "title": "CongressStockHolding",
+        "required": [
+          "BioGuideID"
+        ],
+        "type": "object",
+        "properties": {
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson holding the stock"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Name of the congressperson who made the transaction"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker symbol of the stock held by the congressperson"
+          },
+          "CurrentHolding": {
+            "title": "Currentholding",
+            "type": "number",
+            "description": "Estimated current holding of the stock by the congressperson (USD)"
+          },
+          "Allocation": {
+            "title": "Allocation",
+            "type": "number",
+            "description": "Estimtated allocation of the stock in the congressperson\u0027s portfolio (percentage)"
+          }
+        },
+        "description": "Represents a stock holding as represented by the live congress stock holdings endpoint."
+      },
+      "CongressionalTrade": {
+        "title": "CongressionalTrade",
+        "required": [
+          "Representative",
+          "Party"
+        ],
+        "type": "object",
+        "properties": {
+          "Representative": {
+            "title": "Representative",
+            "type": "string",
+            "description": "Name of Congressperson who made the transaction"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson who made the transaction"
+          },
+          "ReportDate": {
+            "title": "Reportdate",
+            "type": "string",
+            "description": "Date the transaction was reported",
+            "format": "date-time"
+          },
+          "TransactionDate": {
+            "title": "Transactiondate",
+            "type": "string",
+            "description": "Date the transaction took place",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of shares transacted"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Purchase or Sale"
+          },
+          "Range": {
+            "title": "Range",
+            "type": "string"
+          },
+          "District": {
+            "title": "District",
+            "type": "string",
+            "description": "District of the congressperson"
+          },
+          "House": {
+            "title": "House",
+            "type": "string",
+            "description": "Representatives or Senate"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Lower bound of transaction size ($). Congressional trades are reported as a range of values, this variable is the lower bound of that range"
+          },
+          "Party": {
+            "title": "Party",
+            "type": "string",
+            "description": "Political party of the congressperson who made the trade"
+          },
+          "last_modified": {
+            "title": "Last Modified",
+            "type": "string",
+            "description": "Date that Quiver last updated the details of this transaction",
+            "format": "date-time"
+          },
+          "TickerType": {
+            "title": "Tickertype",
+            "type": "string",
+            "description": "Reported type of asset traded. Note: CS and ST are commonly used as abbreviated for common stock"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "ExcessReturn": {
+            "title": "Excessreturn",
+            "type": "number",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          },
+          "PriceChange": {
+            "title": "Pricechange",
+            "type": "number",
+            "description": "Percentage change in stock price since the transaction date"
+          },
+          "SPYChange": {
+            "title": "Spychange",
+            "type": "number",
+            "description": "Percentage change in S\u0026P 500 since the transaction date"
+          }
+        },
+        "description": "V1 congressional trade data structure."
+      },
+      "CongressionalTradeV2": {
+        "title": "CongressionalTradeV2",
+        "required": [
+          "Traded",
+          "Name",
+          "BioGuideID",
+          "Filed",
+          "Party",
+          "Chamber"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of shares transacted"
+          },
+          "TickerType": {
+            "title": "Tickertype",
+            "type": "string",
+            "description": "Reported type of asset traded. Note: CS and ST are commonly used as abbreviated for common stock"
+          },
+          "Company": {
+            "title": "Company",
+            "type": "string",
+            "description": "RecentSenate"
+          },
+          "Traded": {
+            "title": "Traded",
+            "type": "string",
+            "description": "Transaction date",
+            "format": "date-time"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Purchase or Sale"
+          },
+          "Trade_Size_USD": {
+            "title": "Trade Size Usd",
+            "type": "string",
+            "description": "Lower bound of transaction size ($). Congressional trades are reported as a range of values, this variable is the lower bound of that range"
+          },
+          "Status": {
+            "title": "Status",
+            "type": "string",
+            "description": "Status of lawmaker\u2019s position"
+          },
+          "Subholding": {
+            "title": "Subholding",
+            "type": "string",
+            "description": "Reported subholding, if relevant"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Name of congressperson who made the transaction"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson who made the transaction"
+          },
+          "Filed": {
+            "title": "Filed",
+            "type": "string",
+            "description": "Disclosure date",
+            "format": "date-time"
+          },
+          "Party": {
+            "title": "Party",
+            "type": "string",
+            "description": "Party of the congressperson who made the transaction"
+          },
+          "District": {
+            "title": "District",
+            "type": "string",
+            "description": "District of the congressperson who made the transaction"
+          },
+          "Chamber": {
+            "title": "Chamber",
+            "type": "string",
+            "description": "Senate or House"
+          },
+          "Comments": {
+            "title": "Comments",
+            "type": "string",
+            "description": "Any comments left by lawmaker"
+          },
+          "Quiver_Upload_Time": {
+            "title": "Quiver Upload Time",
+            "type": "string",
+            "description": "Time that transaction was scraped and processed by Quiver",
+            "format": "date-time"
+          },
+          "excess_return": {
+            "title": "Excess Return",
+            "type": "string",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          },
+          "State": {
+            "title": "State",
+            "type": "string"
+          },
+          "last_modified": {
+            "title": "Last Modified",
+            "type": "string",
+            "description": "Date that Quiver last updated the details of this transaction",
+            "format": "date-time"
+          }
+        },
+        "description": "V2 congressional trade data structure."
+      },
+      "CorporateDonorEntry": {
+        "title": "CorporateDonorEntry",
+        "type": "object",
+        "properties": {
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string"
+          },
+          "CandidateName": {
+            "title": "Candidatename",
+            "type": "string"
+          },
+          "CompanyCMTENM": {
+            "title": "Companycmtenm",
+            "type": "string"
+          },
+          "TransactionDate": {
+            "title": "Transactiondate",
+            "type": "string",
+            "format": "date-time"
+          },
+          "TransactionAmount": {
+            "title": "Transactionamount",
+            "type": "integer"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string"
+          },
+          "CommitteeName": {
+            "title": "Committeename",
+            "type": "string"
+          },
+          "Cycle": {
+            "title": "Cycle",
+            "type": "integer"
+          },
+          "TransactionType": {
+            "title": "Transactiontype",
+            "type": "string"
+          },
+          "CompanyCMTEID": {
+            "title": "Companycmteid",
+            "type": "string"
+          },
+          "Uploaded": {
+            "title": "Uploaded",
+            "type": "string"
+          }
+        },
+        "description": "PAC corporate donor transaction."
+      },
+      "DpShortRecord": {
+        "title": "DPShortRecord",
+        "required": [
+          "Ticker",
+          "Date",
+          "OTC_Short",
+          "OTC_Total",
+          "DPI"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date",
+            "format": "date-time"
+          },
+          "OTC_Short": {
+            "title": "Otc Short",
+            "type": "integer",
+            "description": "Number of shares short on the given day"
+          },
+          "OTC_Total": {
+            "title": "Otc Total",
+            "type": "integer",
+            "description": "Total number of shares on the given day"
+          },
+          "DPI": {
+            "title": "Dpi",
+            "type": "number",
+            "description": "% of shares short"
+          }
+        },
+        "description": "New DPShort data model."
+      },
+      "DailyPrice": {
+        "title": "DailyPrice",
+        "required": [
+          "Date",
+          "Ticker"
+        ],
+        "type": "object",
+        "properties": {
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Trading date",
+            "format": "date"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker as traded on the given date"
+          },
+          "CompositeFIGI": {
+            "title": "Compositefigi",
+            "type": "string",
+            "description": "Composite FIGI identifier"
+          },
+          "ShareClassFIGI": {
+            "title": "Shareclassfigi",
+            "type": "string",
+            "description": "Share class FIGI identifier"
+          },
+          "Open": {
+            "title": "Open",
+            "type": "number",
+            "description": "Opening price"
+          },
+          "High": {
+            "title": "High",
+            "type": "number",
+            "description": "High price"
+          },
+          "Low": {
+            "title": "Low",
+            "type": "number",
+            "description": "Low price"
+          },
+          "Close": {
+            "title": "Close",
+            "type": "number",
+            "description": "Closing price"
+          },
+          "Volume": {
+            "title": "Volume",
+            "type": "number",
+            "description": "Shares traded"
+          },
+          "AdjOpen": {
+            "title": "Adjopen",
+            "type": "number",
+            "description": "Opening price adjusted for splits and dividends"
+          },
+          "AdjHigh": {
+            "title": "Adjhigh",
+            "type": "number",
+            "description": "High price adjusted for splits and dividends"
+          },
+          "AdjLow": {
+            "title": "Adjlow",
+            "type": "number",
+            "description": "Low price adjusted for splits and dividends"
+          },
+          "AdjClose": {
+            "title": "Adjclose",
+            "type": "number",
+            "description": "Closing price adjusted for splits and dividends"
+          },
+          "AdjVolume": {
+            "title": "Adjvolume",
+            "type": "number",
+            "description": "Shares traded adjusted for splits"
+          },
+          "CorporateAction": {
+            "title": "Corporateaction",
+            "type": "string",
+            "description": "Corporate action(s) effective on this date, comma-separated: dividend, split, spinoffdividend, tickerchangefrom. Null when there is none."
+          },
+          "CorporateActionValue": {
+            "title": "Corporateactionvalue",
+            "type": "string",
+            "description": "Value of the corporate action: dividend amount per share, split ratio, or the previous ticker for a ticker change"
+          }
+        },
+        "description": "A single end-of-day price bar for a ticker."
+      },
+      "EarningsDistortionScore": {
+        "title": "EarningsDistortionScore",
+        "required": [
+          "ticker_current",
+          "event_date"
+        ],
+        "type": "object",
+        "properties": {
+          "ticker_current": {
+            "title": "Ticker Current",
+            "type": "string",
+            "description": "The ticker for the security on the dataset generation date."
+          },
+          "company_name_current": {
+            "title": "Company Name Current",
+            "type": "string",
+            "description": "The name of the company on the dataset generation date."
+          },
+          "cik_current": {
+            "title": "Cik Current",
+            "type": "string",
+            "description": "Central Index Key on the dataset generation date."
+          },
+          "stock_exchange_current": {
+            "title": "Stock Exchange Current",
+            "type": "string",
+            "description": "The exchange on which a ticker trades on the dataset generation date."
+          },
+          "market_identifier_code_current": {
+            "title": "Market Identifier Code Current",
+            "type": "string",
+            "description": "The market identifier code (MIC) for the exchange on which a ticker trades on the dataset generation date."
+          },
+          "company_status_current": {
+            "title": "Company Status Current",
+            "type": "string",
+            "description": "The trading status of the security on the dataset generation date."
+          },
+          "ticker_on_event_date": {
+            "title": "Ticker On Event Date",
+            "type": "string",
+            "description": "The ticker for the security on the event_date."
+          },
+          "company_name_on_event_date": {
+            "title": "Company Name On Event Date",
+            "type": "string",
+            "description": "The name of the company on the event_date."
+          },
+          "cik_on_event_date": {
+            "title": "Cik On Event Date",
+            "type": "string",
+            "description": "Central Index Key on the event_date."
+          },
+          "stock_exchange_on_event_date": {
+            "title": "Stock Exchange On Event Date",
+            "type": "string",
+            "description": "The exchange on which a ticker traded on the event_date."
+          },
+          "market_identifier_code_on_event_date": {
+            "title": "Market Identifier Code On Event Date",
+            "type": "string",
+            "description": "The market identifier code (MIC) for the exchange on which a ticker traded on event_date."
+          },
+          "figi": {
+            "title": "Figi",
+            "type": "string",
+            "description": "Financial Instrument Global Identifier"
+          },
+          "perm_id": {
+            "title": "Perm Id",
+            "type": "string",
+            "description": "Refinitiv Permanent Identifier"
+          },
+          "lei": {
+            "title": "Lei",
+            "type": "string",
+            "description": "Legal Entity Identifier"
+          },
+          "event_date": {
+            "title": "Event Date",
+            "type": "string",
+            "description": "The date of the event that created new or revised data.",
+            "format": "date-time"
+          },
+          "nc_publish_date_actual": {
+            "title": "Nc Publish Date Actual",
+            "type": "string",
+            "description": "The date we published the data in this row to clients."
+          },
+          "rating_overall": {
+            "title": "Rating Overall",
+            "type": "number",
+            "description": "Our Overall rating for stocks is based on 5 component ratings: Economic vs Reported EPS, ROIC (Return on Invested Capital), FCF Yield, Price-to-Economic Book Value, and GAP (Growth Appreciation Period). Our Overall rating for ETFs also considers Total Annual Costs. Our Overall rating for mutual fund ratings also considers Total Annual Costs \u0026 Cash Allocation. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_income_net_economic_profit": {
+            "title": "Rating Income Net Economic Profit",
+            "type": "number",
+            "description": "Our Economic vs Reported EPS rating compares reported accounting income to the economic earnings of the company. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_roic": {
+            "title": "Rating Roic",
+            "type": "number",
+            "description": "Our Return on Invested Capital (ROIC) rating is based on the aggregate cash on cash returns of the company. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_fcf_yield": {
+            "title": "Rating Fcf Yield",
+            "type": "number",
+            "description": "2-Year Average FCF (excl cash) Yield Rating measures the amount of cash available for distribution to all stakeholders relative to the total value of the enterprise. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_price_to_ebv_ratio": {
+            "title": "Rating Price To Ebv Ratio",
+            "type": "number",
+            "description": "Our Price-to-Economic Book Value rating is based on the growth expectations embedded in the stock price. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_gap": {
+            "title": "Rating Gap",
+            "type": "number",
+            "description": "Our GAP (Growth Appreciation Period) rating is based on the number of years of future profit growth required to justify the current valuation of the stock. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_portfolio": {
+            "title": "Rating Portfolio",
+            "type": "number",
+            "description": "Our Portfolio rating for ETFs and mutual funds is based on the aggregated stock ratings of the securities the fund holds as well as its allocation to cash. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_total_annual_cost": {
+            "title": "Rating Total Annual Cost",
+            "type": "number",
+            "description": "Our Total Annual Costs rating for ETFs and mutual funds is based on the all-in cost of a minimum investment in each fund assuming a 3-year holding period, the average holding period for mutual funds. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "rating_cash_allocation": {
+            "title": "Rating Cash Allocation",
+            "type": "number",
+            "description": "Our Cash Allocation rating for mutual funds is based on the percent of the fund\u0027s assets allocated to cash. We assign ratings as follows: Most Attractive (1 - best rating), Attractive (2), Neutral (3), Unattractive (4), Very Unattractive (5 - worst rating)."
+          },
+          "new_score_ind": {
+            "title": "New Score Ind",
+            "type": "integer"
+          },
+          "old_score": {
+            "title": "Old Score",
+            "type": "number"
+          }
+        },
+        "description": "Earnings distortion score model."
+      },
+      "ExecCompEntry": {
+        "title": "ExecCompEntry",
+        "type": "object",
+        "properties": {
+          "CIK": {
+            "title": "Cik",
+            "type": "string"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "Role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "Year": {
+            "title": "Year",
+            "type": "integer"
+          },
+          "Salary": {
+            "title": "Salary",
+            "type": "number"
+          },
+          "Bonus": {
+            "title": "Bonus",
+            "type": "number"
+          },
+          "StockAndOptionAwards": {
+            "title": "Stockandoptionawards",
+            "type": "number"
+          },
+          "TotalCompensation": {
+            "title": "Totalcompensation",
+            "type": "number"
+          },
+          "filerName": {
+            "title": "Filername",
+            "type": "string"
+          },
+          "fileDate": {
+            "title": "Filedate",
+            "type": "string"
+          },
+          "uploaded": {
+            "title": "Uploaded",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Executive compensation entry."
+      },
+      "Form4Entry": {
+        "title": "Form4Entry",
+        "required": [
+          "Date",
+          "Name",
+          "AcquiredDisposedCode",
+          "TransactionCode",
+          "fileDate"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Transaction date",
+            "format": "date-time"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Name of transactor"
+          },
+          "AcquiredDisposedCode": {
+            "title": "Acquireddisposedcode",
+            "type": "string",
+            "description": "Indicates whether transaction was share acquisition or disposal"
+          },
+          "TransactionCode": {
+            "title": "Transactioncode",
+            "type": "string",
+            "description": "Indicates type of transaction (see more: https://www.sec.gov/files/forms-3-4-5.pdf)"
+          },
+          "Shares": {
+            "title": "Shares",
+            "type": "number",
+            "description": "Number of shares transacted"
+          },
+          "PricePerShare": {
+            "title": "Pricepershare",
+            "type": "number",
+            "description": "Reported price per share transacted"
+          },
+          "SharesOwnedFollowing": {
+            "title": "Sharesownedfollowing",
+            "type": "number",
+            "description": "Number of shares owned by insider following transaction"
+          },
+          "fileDate": {
+            "title": "Filedate",
+            "type": "string",
+            "description": "Time that the transaction was filed (and became publicly available)",
+            "format": "date-time"
+          },
+          "officerTitle": {
+            "title": "Officertitle",
+            "type": "string",
+            "description": "Corporate title of the transactor"
+          },
+          "isDirector": {
+            "title": "Isdirector",
+            "type": "boolean",
+            "description": "Whether the transactor is a director of the company"
+          },
+          "isOfficer": {
+            "title": "Isofficer",
+            "type": "boolean",
+            "description": "Whether the transactor is an officer of the company"
+          },
+          "isTenPercentOwner": {
+            "title": "Istenpercentowner",
+            "type": "boolean",
+            "description": "Whether the transactor is a 10% owner of the company"
+          },
+          "isOther": {
+            "title": "Isother",
+            "type": "boolean",
+            "description": "The transactor is not a director, officer, or 10% owner"
+          },
+          "directOrIndirectOwnership": {
+            "title": "Directorindirectownership",
+            "type": "string",
+            "description": "Ownership type (\u0027D\u0027 or \u0027I\u0027)"
+          },
+          "uploaded": {
+            "title": "Uploaded",
+            "type": "string",
+            "description": "Time that the transaction was uploaded by Quiver",
+            "format": "date-time"
+          }
+        },
+        "description": "Form4 entry information."
+      },
+      "GovContract": {
+        "title": "GovContract",
+        "required": [
+          "Ticker",
+          "Amount",
+          "Qtr",
+          "Year"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Total dollars obligated under the given contract"
+          },
+          "Qtr": {
+            "title": "Qtr",
+            "type": "integer",
+            "description": "Calendar quarter"
+          },
+          "Year": {
+            "title": "Year",
+            "type": "integer",
+            "description": "Year of the contract announcement"
+          }
+        },
+        "description": "Gov contract information (basic)."
+      },
+      "GovContractAll": {
+        "title": "GovContractAll",
+        "required": [
+          "Ticker",
+          "Date",
+          "action_date"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Announcement date",
+            "format": "date-time"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Contract description"
+          },
+          "Agency": {
+            "title": "Agency",
+            "type": "string",
+            "description": "Awarding Agency Name"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "number",
+            "description": "Total dollars obligated under the given contract"
+          },
+          "action_date": {
+            "title": "Action Date",
+            "type": "string",
+            "description": "Contract action date",
+            "format": "date-time"
+          }
+        },
+        "description": "Gov contract information (all)."
+      },
+      "HouseTrade": {
+        "title": "HouseTrade",
+        "required": [
+          "Representative",
+          "Party"
+        ],
+        "type": "object",
+        "properties": {
+          "Representative": {
+            "title": "Representative",
+            "type": "string",
+            "description": "Name of Congressperson who made the transaction"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson who made the transaction"
+          },
+          "ReportDate": {
+            "title": "Reportdate",
+            "type": "string",
+            "description": "Date the transaction was reported",
+            "format": "date-time"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date the transaction took place",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of shares transacted"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Purchase or Sale"
+          },
+          "Range": {
+            "title": "Range",
+            "type": "string"
+          },
+          "District": {
+            "title": "District",
+            "type": "string",
+            "description": "District of the congressperson"
+          },
+          "House": {
+            "title": "House",
+            "type": "string",
+            "description": "Representatives or Senate"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Lower bound of transaction size ($). Congressional trades are reported as a range of values, this variable is the lower bound of that range"
+          },
+          "Party": {
+            "title": "Party",
+            "type": "string",
+            "description": "Political party of the congressperson who made the trade"
+          },
+          "last_modified": {
+            "title": "Last Modified",
+            "type": "string",
+            "description": "Date that Quiver last updated the details of this transaction",
+            "format": "date-time"
+          },
+          "TickerType": {
+            "title": "Tickertype",
+            "type": "string",
+            "description": "Reported type of asset traded. Note: CS and ST are commonly used as abbreviated for common stock"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "ExcessReturn": {
+            "title": "Excessreturn",
+            "type": "number",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          },
+          "PriceChange": {
+            "title": "Pricechange",
+            "type": "number",
+            "description": "Percentage change in stock price since the transaction date"
+          },
+          "SPYChange": {
+            "title": "Spychange",
+            "type": "number",
+            "description": "Percentage change in S\u0026P 500 since the transaction date"
+          }
+        },
+        "description": "Represents a house trade as represented by trading endpoints."
+      },
+      "HouseTradeWithOptions": {
+        "title": "HouseTradeWithOptions",
+        "required": [
+          "Representative"
+        ],
+        "type": "object",
+        "properties": {
+          "Representative": {
+            "title": "Representative",
+            "type": "string",
+            "description": "Name of Congressperson who made the transaction"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson who made the transaction"
+          },
+          "ReportDate": {
+            "title": "Reportdate",
+            "type": "string",
+            "description": "Date the transaction was reported",
+            "format": "date-time"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date the transaction took place",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of shares transacted"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Purchase or Sale"
+          },
+          "Range": {
+            "title": "Range",
+            "type": "string"
+          },
+          "District": {
+            "title": "District",
+            "type": "string",
+            "description": "District of the congressperson"
+          },
+          "House": {
+            "title": "House",
+            "type": "string",
+            "description": "Representatives or Senate"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Lower bound of transaction size ($). Congressional trades are reported as a range of values, this variable is the lower bound of that range"
+          },
+          "party": {
+            "title": "Party",
+            "type": "string"
+          },
+          "last_modified": {
+            "title": "Last Modified",
+            "type": "string",
+            "description": "Date that Quiver last updated the details of this transaction",
+            "format": "date-time"
+          },
+          "Type": {
+            "title": "Type",
+            "type": "string",
+            "description": "Stock or Stock Option",
+            "default": "Stock"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "ExcessReturn": {
+            "title": "Excessreturn",
+            "type": "number",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          },
+          "PriceChange": {
+            "title": "Pricechange",
+            "type": "number",
+            "description": "Percentage change in stock price since the transaction date"
+          },
+          "SPYChange": {
+            "title": "Spychange",
+            "type": "number",
+            "description": "Percentage change in S\u0026P 500 since the transaction date"
+          }
+        },
+        "description": "Represents a house trade with additional options."
+      },
+      "LiveQuiverNewsEntry": {
+        "title": "LiveQuiverNewsEntry",
+        "required": [
+          "datetime"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "datetime": {
+            "title": "Datetime",
+            "type": "string"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          }
+        },
+        "description": "Live Quiver News entry."
+      },
+      "LiveTopShareholdersResponse": {
+        "title": "LiveTopShareholdersResponse",
+        "type": "object",
+        "properties": {
+          "ownership": {
+            "title": "Ownership",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopShareholdersEntry"
+            }
+          },
+          "ownership_options": {
+            "title": "Ownership Options",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopShareholdersOptionEntry"
+            }
+          }
+        },
+        "description": "JSON Response structure for live top shareholders endpoint."
+      },
+      "LobbyingRecord": {
+        "title": "LobbyingRecord",
+        "required": [
+          "Date",
+          "Registrant",
+          "Ticker"
+        ],
+        "type": "object",
+        "properties": {
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date that the lobbying spend was reported",
+            "format": "date-time"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Size of spending instance (USD)"
+          },
+          "Client": {
+            "title": "Client",
+            "type": "string",
+            "description": "Full name of the lobbying client"
+          },
+          "Issue": {
+            "title": "Issue",
+            "type": "string",
+            "description": "Category of legislation that is being lobbied for"
+          },
+          "Specific_Issue": {
+            "title": "Specific Issue",
+            "type": "string",
+            "description": "Specific piece of legislation being lobbied for"
+          },
+          "Registrant": {
+            "title": "Registrant",
+            "type": "string",
+            "description": "Full name of the disclosure registrant"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          }
+        },
+        "description": "Lobbying information."
+      },
+      "Patent": {
+        "title": "Patent",
+        "required": [
+          "Date",
+          "Ticker",
+          "PatentNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Publication date",
+            "format": "date-time"
+          },
+          "IPC": {
+            "title": "Ipc",
+            "type": "string",
+            "description": "The patent\u0027s IPC (International Patent Classification) code"
+          },
+          "Title": {
+            "title": "Title",
+            "type": "string",
+            "description": "Title of the patent"
+          },
+          "Claims": {
+            "title": "Claims",
+            "type": "number",
+            "description": "The number of claims listed in the given patent"
+          },
+          "Abstract": {
+            "title": "Abstract",
+            "type": "string",
+            "description": "The full-text of the patent\u0027s abstract"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "PatentNumber": {
+            "title": "Patentnumber",
+            "type": "string"
+          }
+        },
+        "description": "Patent information from all patents table."
+      },
+      "PatentDrift": {
+        "title": "PatentDrift",
+        "required": [
+          "ticker",
+          "date",
+          "drift"
+        ],
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date",
+            "format": "date-time"
+          },
+          "drift": {
+            "title": "Drift",
+            "type": "number",
+            "description": "Proprietary metric quantifying the extent of a company\u0027s recent technological changes"
+          }
+        },
+        "description": "Patent drift information."
+      },
+      "PatentMomentum": {
+        "title": "PatentMomentum",
+        "required": [
+          "ticker",
+          "date",
+          "momentum"
+        ],
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date",
+            "format": "date-time"
+          },
+          "momentum": {
+            "title": "Momentum",
+            "type": "number",
+            "description": "Proprietary metric quantifying recent performance of a company\u0027s tech peers"
+          }
+        },
+        "description": "Patent drift information."
+      },
+      "PoliticianDetailEntry": {
+        "title": "PoliticianDetailEntry",
+        "type": "object",
+        "properties": {
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string"
+          },
+          "CandidateID": {
+            "title": "Candidateid",
+            "type": "string"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "Party": {
+            "title": "Party",
+            "type": "string"
+          },
+          "Chamber": {
+            "title": "Chamber",
+            "type": "string"
+          },
+          "State": {
+            "title": "State",
+            "type": "string"
+          },
+          "ImageURL": {
+            "title": "Imageurl",
+            "type": "string"
+          },
+          "TradeCount": {
+            "title": "Tradecount",
+            "type": "integer"
+          },
+          "TradeVolume": {
+            "title": "Tradevolume",
+            "type": "number"
+          },
+          "NetWorth": {
+            "title": "Networth",
+            "type": "number"
+          }
+        },
+        "description": "Unified politician entry for both congress members and candidates."
+      },
+      "PolymarketTrade": {
+        "title": "PolymarketTrade",
+        "required": [
+          "proxy_wallet",
+          "side",
+          "asset",
+          "condition_id",
+          "size",
+          "price",
+          "title",
+          "slug",
+          "event_slug",
+          "outcome",
+          "outcome_index",
+          "transaction_hash",
+          "estimated_amount",
+          "trade_time",
+          "uploaded"
+        ],
+        "type": "object",
+        "properties": {
+          "proxy_wallet": {
+            "title": "Proxy Wallet",
+            "type": "string",
+            "description": "Wallet address that placed the trade"
+          },
+          "side": {
+            "title": "Side",
+            "type": "string",
+            "description": "BUY or SELL"
+          },
+          "asset": {
+            "title": "Asset",
+            "type": "string",
+            "description": "Polymarket asset (outcome token) id"
+          },
+          "condition_id": {
+            "title": "Condition Id",
+            "type": "string",
+            "description": "Polymarket market condition id"
+          },
+          "size": {
+            "title": "Size",
+            "type": "number",
+            "description": "Number of shares traded"
+          },
+          "price": {
+            "title": "Price",
+            "type": "number",
+            "description": "Price per share at execution"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "description": "Market title"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string",
+            "description": "Market slug"
+          },
+          "event_slug": {
+            "title": "Event Slug",
+            "type": "string",
+            "description": "Event slug the market belongs to"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string",
+            "description": "Outcome name traded"
+          },
+          "outcome_index": {
+            "title": "Outcome Index",
+            "type": "integer",
+            "description": "Index of the outcome traded"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Trader\u0027s display name"
+          },
+          "transaction_hash": {
+            "title": "Transaction Hash",
+            "type": "string",
+            "description": "On-chain transaction hash"
+          },
+          "estimated_amount": {
+            "title": "Estimated Amount",
+            "type": "number",
+            "description": "Estimated USD value of the trade"
+          },
+          "trade_time": {
+            "title": "Trade Time",
+            "type": "string",
+            "description": "Trade execution time",
+            "format": "date-time"
+          },
+          "uploaded": {
+            "title": "Uploaded",
+            "type": "string",
+            "description": "Time the trade was uploaded by Quiver",
+            "format": "date-time"
+          },
+          "user_first_activity": {
+            "title": "User First Activity",
+            "type": "string",
+            "description": "Time of the trader\u0027s first recorded activity",
+            "format": "date-time"
+          },
+          "user_position_rank": {
+            "title": "User Position Rank",
+            "type": "integer",
+            "description": "Trader\u0027s rank by current position value"
+          },
+          "user_position_current_val": {
+            "title": "User Position Current Val",
+            "type": "number",
+            "description": "Trader\u0027s current position value (USD)"
+          },
+          "user_positions_value": {
+            "title": "User Positions Value",
+            "type": "number",
+            "description": "Total value (USD) of all of the trader\u0027s positions"
+          },
+          "user_markets_traded": {
+            "title": "User Markets Traded",
+            "type": "integer",
+            "description": "Number of distinct markets the trader has traded"
+          },
+          "sports_market_type": {
+            "title": "Sports Market Type",
+            "type": "string",
+            "description": "Sports bet type (e.g. moneyline, spreads, totals); null for non-sports markets"
+          },
+          "slug_volume": {
+            "title": "Slug Volume",
+            "type": "number",
+            "description": "Total traded volume (USD) for the market"
+          }
+        },
+        "description": "A trade on Polymarket flagged as a large or unusual bet."
+      },
+      "RevolvingDoorRecord": {
+        "title": "RevolvingDoorRecord",
+        "required": [
+          "Ticker",
+          "LobbyistID",
+          "CoveredPosition",
+          "FilingUUID"
+        ],
+        "type": "object",
+        "properties": {
+          "DatePosted": {
+            "title": "Dateposted",
+            "type": "string",
+            "description": "Time the filing was posted",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of the lobbying client"
+          },
+          "Client": {
+            "title": "Client",
+            "type": "string",
+            "description": "Lobbying client as named on the filing"
+          },
+          "ClientDescription": {
+            "title": "Clientdescription",
+            "type": "string",
+            "description": "Client\u0027s description of its business"
+          },
+          "Registrant": {
+            "title": "Registrant",
+            "type": "string",
+            "description": "Lobbying firm (or in-house registrant) that filed"
+          },
+          "LobbyistID": {
+            "title": "Lobbyistid",
+            "type": "integer",
+            "description": "Lobbyist identifier, stable across filings"
+          },
+          "LobbyistFirstName": {
+            "title": "Lobbyistfirstname",
+            "type": "string",
+            "description": "Lobbyist first name"
+          },
+          "LobbyistLastName": {
+            "title": "Lobbyistlastname",
+            "type": "string",
+            "description": "Lobbyist last name"
+          },
+          "CoveredPosition": {
+            "title": "Coveredposition",
+            "type": "string",
+            "description": "Government position(s) the lobbyist previously held, as disclosed"
+          },
+          "Branch": {
+            "title": "Branch",
+            "type": "string",
+            "description": "Branch of the prior position: legislative, executive, or unknown"
+          },
+          "Chamber": {
+            "title": "Chamber",
+            "type": "string",
+            "description": "House or Senate, for legislative positions"
+          },
+          "FormerEmployer": {
+            "title": "Formeremployer",
+            "type": "string",
+            "description": "Member of Congress, committee, or agency parsed from CoveredPosition"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the former employer, when it matched a member of Congress"
+          },
+          "NewLobbyist": {
+            "title": "Newlobbyist",
+            "type": "boolean",
+            "description": "Whether the lobbyist is marked as new on the filing"
+          },
+          "IssueCodes": {
+            "title": "Issuecodes",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "LDA general issue area codes on the filing"
+          },
+          "AffiliatedOrgs": {
+            "title": "Affiliatedorgs",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Affiliated organizations listed on the filing"
+          },
+          "FilingUUID": {
+            "title": "Filinguuid",
+            "type": "string",
+            "description": "Senate LDA filing identifier"
+          },
+          "FilingType": {
+            "title": "Filingtype",
+            "type": "string",
+            "description": "LDA filing type code (e.g. Q1-Q4, RR, 1A)"
+          },
+          "FilingYear": {
+            "title": "Filingyear",
+            "type": "integer",
+            "description": "Filing year"
+          },
+          "FilingPeriod": {
+            "title": "Filingperiod",
+            "type": "string",
+            "description": "Filing period (e.g. third_quarter)"
+          },
+          "TickerMatchType": {
+            "title": "Tickermatchtype",
+            "type": "string",
+            "description": "How the client was matched to a ticker: exact, fuzzy, manual, affiliate-exact, affiliate-fuzzy, or search"
+          },
+          "TickerMatchConfidence": {
+            "title": "Tickermatchconfidence",
+            "type": "number",
+            "description": "Confidence of the ticker match (0-1)"
+          }
+        },
+        "description": "A lobbyist with prior government service listed on a public company\u0027s lobbying filing."
+      },
+      "Sec13FChangesEntry": {
+        "title": "SEC13FChangesEntry",
+        "required": [
+          "ReportPeriod",
+          "Ticker",
+          "Fund",
+          "Held",
+          "Held_Normalized"
+        ],
+        "type": "object",
+        "properties": {
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Filing date (expressed in ms since Epoch CST)",
+            "format": "date-time"
+          },
+          "ReportPeriod": {
+            "title": "Reportperiod",
+            "type": "string",
+            "description": "Reporting period end date (expressed in ms since Epoch CST)",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "Fund": {
+            "title": "Fund",
+            "type": "string",
+            "description": "Name of the institution"
+          },
+          "Change": {
+            "title": "Change",
+            "type": "number",
+            "description": "Value (USD) of fund\u0027s purchases/sales over last quarter"
+          },
+          "Change_Share": {
+            "title": "Change Share",
+            "type": "number"
+          },
+          "Change_Pct": {
+            "title": "Change Pct",
+            "type": "number"
+          },
+          "Held": {
+            "title": "Held",
+            "type": "number"
+          },
+          "Held_Normalized": {
+            "title": "Held Normalized",
+            "type": "number"
+          },
+          "Close": {
+            "title": "Close",
+            "type": "number",
+            "description": "Closing price of the company\u0027s stock on the filing date"
+          }
+        },
+        "description": "Base pydantic model used to hold standard config."
+      },
+      "Sec13FChangesEntryMobile": {
+        "title": "SEC13FChangesEntryMobile",
+        "required": [
+          "Ticker",
+          "Fund"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "Fund": {
+            "title": "Fund",
+            "type": "string",
+            "description": "Name of the institution"
+          },
+          "Change": {
+            "title": "Change",
+            "type": "number",
+            "description": "Value (USD) of fund\u0027s purchases/sales over last quarter"
+          }
+        },
+        "description": "Base pydantic model used to hold standard config."
+      },
+      "Sec13FEntry": {
+        "title": "SEC13FEntry",
+        "required": [
+          "Date",
+          "Name",
+          "Fund",
+          "Value",
+          "Shares",
+          "SH/PRN",
+          "Put/Call"
+        ],
+        "type": "object",
+        "properties": {
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Filing date (expressed in ms since Epoch CST)",
+            "format": "date-time"
+          },
+          "ReportPeriod": {
+            "title": "Reportperiod",
+            "type": "string",
+            "description": "Reporting period end date (expressed in ms since Epoch CST)",
+            "format": "date-time"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "CUSIP": {
+            "title": "Cusip",
+            "type": "string",
+            "description": "Company CUSIP"
+          },
+          "Fund": {
+            "title": "Fund",
+            "type": "string",
+            "description": "Name of the institution"
+          },
+          "Class": {
+            "title": "Class",
+            "type": "string",
+            "description": "Text description of the holdings"
+          },
+          "Value": {
+            "title": "Value",
+            "type": "integer",
+            "description": "Value (USD) of fund\u0027s position"
+          },
+          "Shares": {
+            "title": "Shares",
+            "type": "integer",
+            "description": "Number of shares held by fund"
+          },
+          "SH/PRN": {
+            "title": "Sh/Prn",
+            "type": "string",
+            "description": "Indicates whether holdings are principal amount on debt securities"
+          },
+          "Put/Call": {
+            "title": "Put/Call",
+            "type": "string",
+            "description": "Indicates whether holdings are puts or calls"
+          },
+          "Direction": {
+            "title": "Direction",
+            "type": "string",
+            "description": "Investment discretion held by manager"
+          }
+        },
+        "description": "Base pydantic model used to hold standard config."
+      },
+      "SenateTrade": {
+        "title": "SenateTrade",
+        "required": [
+          "Senator",
+          "Party"
+        ],
+        "type": "object",
+        "properties": {
+          "Senator": {
+            "title": "Senator",
+            "type": "string",
+            "description": "Name of Congressperson who made the transaction"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson who made the transaction"
+          },
+          "ReportDate": {
+            "title": "Reportdate",
+            "type": "string",
+            "description": "Date the transaction was reported",
+            "format": "date-time"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date the transaction took place",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of shares transacted"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Purchase or Sale"
+          },
+          "Range": {
+            "title": "Range",
+            "type": "string"
+          },
+          "District": {
+            "title": "District",
+            "type": "string",
+            "description": "District of the congressperson"
+          },
+          "House": {
+            "title": "House",
+            "type": "string",
+            "description": "Representatives or Senate"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Lower bound of transaction size ($). Congressional trades are reported as a range of values, this variable is the lower bound of that range"
+          },
+          "Party": {
+            "title": "Party",
+            "type": "string",
+            "description": "Political party of the congressperson who made the trade"
+          },
+          "last_modified": {
+            "title": "Last Modified",
+            "type": "string",
+            "description": "Date that Quiver last updated the details of this transaction",
+            "format": "date-time"
+          },
+          "TickerType": {
+            "title": "Tickertype",
+            "type": "string",
+            "description": "Reported type of asset traded. Note: CS and ST are commonly used as abbreviated for common stock"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "ExcessReturn": {
+            "title": "Excessreturn",
+            "type": "number",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          },
+          "PriceChange": {
+            "title": "Pricechange",
+            "type": "number",
+            "description": "Percentage change in stock price since the transaction date"
+          },
+          "SPYChange": {
+            "title": "Spychange",
+            "type": "number",
+            "description": "Percentage change in S\u0026P 500 since the transaction date"
+          }
+        },
+        "description": "Represents a senate trade as represented by trading endpoints."
+      },
+      "SenateTradeWithOptions": {
+        "title": "SenateTradeWithOptions",
+        "required": [
+          "Senator",
+          "Party"
+        ],
+        "type": "object",
+        "properties": {
+          "Senator": {
+            "title": "Senator",
+            "type": "string",
+            "description": "Name of Congressperson who made the transaction"
+          },
+          "BioGuideID": {
+            "title": "Bioguideid",
+            "type": "string",
+            "description": "BioGuide ID of the congressperson who made the transaction"
+          },
+          "ReportDate": {
+            "title": "Reportdate",
+            "type": "string",
+            "description": "Date the transaction was reported",
+            "format": "date-time"
+          },
+          "Date": {
+            "title": "Date",
+            "type": "string",
+            "description": "Date the transaction took place",
+            "format": "date-time"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of shares transacted"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Purchase or Sale"
+          },
+          "Range": {
+            "title": "Range",
+            "type": "string"
+          },
+          "District": {
+            "title": "District",
+            "type": "string",
+            "description": "District of the congressperson"
+          },
+          "House": {
+            "title": "House",
+            "type": "string",
+            "description": "Representatives or Senate"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Lower bound of transaction size ($). Congressional trades are reported as a range of values, this variable is the lower bound of that range"
+          },
+          "Party": {
+            "title": "Party",
+            "type": "string",
+            "description": "Political party of the congressperson who made the trade"
+          },
+          "last_modified": {
+            "title": "Last Modified",
+            "type": "string",
+            "description": "Date that Quiver last updated the details of this transaction",
+            "format": "date-time"
+          },
+          "Type": {
+            "title": "Type",
+            "type": "string",
+            "description": "Stock or Stock Option",
+            "default": "Stock"
+          },
+          "Description": {
+            "title": "Description",
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "ExcessReturn": {
+            "title": "Excessreturn",
+            "type": "number",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          },
+          "PriceChange": {
+            "title": "Pricechange",
+            "type": "number",
+            "description": "Percentage change in stock price since the transaction date"
+          },
+          "SPYChange": {
+            "title": "Spychange",
+            "type": "number",
+            "description": "Percentage change in S\u0026P 500 since the transaction date"
+          }
+        },
+        "description": "Represents a senate trade with additional options."
+      },
+      "TopShareholdersEntry": {
+        "title": "TopShareholdersEntry",
+        "type": "object",
+        "properties": {
+          "owner_name": {
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "owner_title": {
+            "title": "Owner Title",
+            "type": "string"
+          },
+          "shares": {
+            "title": "Shares",
+            "type": "integer"
+          }
+        },
+        "description": "Top shareholders entry."
+      },
+      "TopShareholdersOptionEntry": {
+        "title": "TopShareholdersOptionEntry",
+        "type": "object",
+        "properties": {
+          "owner_name": {
+            "title": "Owner Name",
+            "type": "string"
+          },
+          "owner_title": {
+            "title": "Owner Title",
+            "type": "string"
+          },
+          "option_type": {
+            "title": "Option Type",
+            "type": "string"
+          },
+          "underlying_shares": {
+            "title": "Underlying Shares",
+            "type": "integer"
+          }
+        },
+        "description": "Top shareholders option entry."
+      },
+      "TrumpStockTrade": {
+        "title": "TrumpStockTrade",
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker symbol of the stock involved in the transaction"
+          },
+          "Company": {
+            "title": "Company",
+            "type": "string",
+            "description": "Name of the company for the stock involved in the transaction"
+          },
+          "Transaction": {
+            "title": "Transaction",
+            "type": "string",
+            "description": "Type of transaction (e.g., Purchase, Sale)"
+          },
+          "Amount": {
+            "title": "Amount",
+            "type": "string",
+            "description": "Value of the stock transaction (USD)"
+          },
+          "Filed": {
+            "title": "Filed",
+            "type": "string",
+            "description": "Date when the stock transaction was filed",
+            "format": "date-time"
+          },
+          "Traded": {
+            "title": "Traded",
+            "type": "string",
+            "description": "Date when the stock was actually traded"
+          },
+          "excess_return": {
+            "title": "Excess Return",
+            "type": "number",
+            "description": "Estimated return of stock compared to return of S\u0026P 500 since the transaction date"
+          }
+        },
+        "description": "Stock trade entry as represented by the Trump stock trades endpoint."
+      },
+      "WarnNotice": {
+        "title": "WarnNotice",
+        "required": [
+          "NoticeID",
+          "Ticker"
+        ],
+        "type": "object",
+        "properties": {
+          "NoticeID": {
+            "title": "Noticeid",
+            "type": "string",
+            "description": "Notice identifier, stable across updates"
+          },
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Ticker of the employer"
+          },
+          "Employer": {
+            "title": "Employer",
+            "type": "string",
+            "description": "Employer as named on the notice"
+          },
+          "State": {
+            "title": "State",
+            "type": "string",
+            "description": "Two-letter code of the state the notice was filed in"
+          },
+          "City": {
+            "title": "City",
+            "type": "string",
+            "description": "City of the affected site"
+          },
+          "County": {
+            "title": "County",
+            "type": "string",
+            "description": "County of the affected site"
+          },
+          "NoticeDate": {
+            "title": "Noticedate",
+            "type": "string",
+            "description": "Date of the notice",
+            "format": "date"
+          },
+          "EffectiveDate": {
+            "title": "Effectivedate",
+            "type": "string",
+            "description": "Date the layoff or closure takes effect, when given",
+            "format": "date"
+          },
+          "ReceivedDate": {
+            "title": "Receiveddate",
+            "type": "string",
+            "description": "Date the state received the notice, when given",
+            "format": "date"
+          },
+          "EmployeesAffected": {
+            "title": "Employeesaffected",
+            "type": "integer",
+            "description": "Number of employees affected"
+          },
+          "LayoffType": {
+            "title": "Layofftype",
+            "type": "string",
+            "description": "Type of action as reported by the state (e.g. Layoff Permanent, Closure Temporary)"
+          },
+          "Industry": {
+            "title": "Industry",
+            "type": "string",
+            "description": "Industry as reported by the state, when given"
+          },
+          "TickerMatchType": {
+            "title": "Tickermatchtype",
+            "type": "string",
+            "description": "How the employer was matched to a ticker: exact, fuzzy, or search"
+          },
+          "TickerMatchConfidence": {
+            "title": "Tickermatchconfidence",
+            "type": "number",
+            "description": "Confidence of the ticker match (0-1)"
+          },
+          "FirstSeen": {
+            "title": "Firstseen",
+            "type": "string",
+            "description": "When Quiver first collected the notice; use it for point-in-time backtests, since states often post notices days or weeks after the notice date",
+            "format": "date-time"
+          }
+        },
+        "description": "A WARN Act layoff or closure notice filed with a state, matched to a public company."
+      },
+      "AllCongressViewResponseItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CongressionalTradeV2"
+          },
+          {
+            "$ref": "#/components/schemas/CongressionalTrade"
+          }
+        ]
+      },
+      "RecentHouseViewResponseItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/HouseTradeWithOptions"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "RecentSenateViewResponseItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/SenateTrade"
+          },
+          {
+            "$ref": "#/components/schemas/SenateTradeWithOptions"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "Sec13FChangesResponseItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Sec13FChangesEntry"
+          },
+          {
+            "$ref": "#/components/schemas/Sec13FChangesEntryMobile"
+          }
+        ]
+      },
+      "LiveCongressViewResponseSchema": {
+        "title": "LiveCongressViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CongressionalTrade"
+        },
+        "description": "JSON Response structure for live congress view endpoint."
+      },
+      "HistoricalCongressViewResponseSchema": {
+        "title": "HistoricalCongressViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CongressionalTrade"
+        },
+        "description": "JSON Response structure for historical congress view endpoint."
+      },
+      "AllCongressViewResponseSchema": {
+        "title": "AllCongressViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AllCongressViewResponseItem"
+        },
+        "description": "JSON Response structure for all congress view endpoint."
+      },
+      "RecentHouseViewResponseSchema": {
+        "title": "RecentHouseViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/RecentHouseViewResponseItem"
+        },
+        "description": "Json response structure for recent house view endpoint."
+      },
+      "HistoricalHouseViewResponseSchema": {
+        "title": "HistoricalHouseViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/HouseTrade"
+        },
+        "description": "Json response structure for historical house view endpoint."
+      },
+      "RecentSenateViewResponseSchema": {
+        "title": "RecentSenateViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/RecentSenateViewResponseItem"
+        },
+        "description": "Json response structure for recent senate view endpoint."
+      },
+      "HistoricalSenateViewResponseSchema": {
+        "title": "HistoricalSenateViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SenateTrade"
+        },
+        "description": "Json response structure for historical senate view endpoint."
+      },
+      "LiveCongressStockHoldingsResponseSchema": {
+        "title": "LiveCongressStockHoldingsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CongressStockHolding"
+        },
+        "description": "JSON Response structure for live congress stock holdings endpoint."
+      },
+      "LiveCongressPoliticiansResponseSchema": {
+        "title": "LiveCongressPoliticiansResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PoliticianDetailEntry"
+        },
+        "description": "JSON Response structure for live congress politicians endpoint."
+      },
+      "BulkCongressPoliticiansResponseSchema": {
+        "title": "BulkCongressPoliticiansResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PoliticianDetailEntry"
+        },
+        "description": "JSON Response structure for bulk congress politicians endpoint."
+      },
+      "TrumpStockTradesResponseSchema": {
+        "title": "TrumpStockTradesResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TrumpStockTrade"
+        },
+        "description": "JSON Response structure for Trump stock trades endpoint."
+      },
+      "Form4ResponseSchema": {
+        "title": "Form4Response",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Form4Entry"
+        },
+        "description": "JSON Response structure for form4 (insiders) endpoint."
+      },
+      "Sec13FResponseSchema": {
+        "title": "SEC13FResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Sec13FEntry"
+        },
+        "description": "JSON Response structure for sec13f endpoint."
+      },
+      "Sec13FChangesResponseSchema": {
+        "title": "SEC13FChangesResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Sec13FChangesResponseItem"
+        },
+        "description": "JSON Response structure for sec13f changes endpoint."
+      },
+      "HistoricalExecCompResponseSchema": {
+        "title": "HistoricalExecCompResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ExecCompEntry"
+        },
+        "description": "JSON Response structure for executive compensation endpoint."
+      },
+      "RecentGovContractsResponseSchema": {
+        "title": "RecentGovContractsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GovContract"
+        },
+        "description": "JSON Response structure for recent gov contracts endpoint."
+      },
+      "RecentGovContractsAllResponseSchema": {
+        "title": "RecentGovContractsAllResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GovContractAll"
+        },
+        "description": "JSON Response structure for recent gov contracts all endpoint."
+      },
+      "HistoricalGovContractsResponseSchema": {
+        "title": "HistoricalGovContractsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GovContract"
+        },
+        "description": "JSON Response structure for historical gov contracts endpoint."
+      },
+      "HistoricalGovContractsAllResponseSchema": {
+        "title": "HistoricalGovContractsAllResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GovContractAll"
+        },
+        "description": "JSON Response structure for historical gov contracts all endpoint."
+      },
+      "TodayLobbyingResponseSchema": {
+        "title": "TodayLobbyingResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/LobbyingRecord"
+        },
+        "description": "JSON Response structure for today lobbying endpoint."
+      },
+      "HistoricalLobbyingResponseSchema": {
+        "title": "HistoricalLobbyingResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/LobbyingRecord"
+        },
+        "description": "JSON Response structure for historical lobbying endpoint."
+      },
+      "RevolvingDoorResponseSchema": {
+        "title": "RevolvingDoorResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/RevolvingDoorRecord"
+        },
+        "description": "JSON Response structure for the revolving door endpoint."
+      },
+      "BulkCorporateDonorsResponseSchema": {
+        "title": "BulkCorporateDonorsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CorporateDonorEntry"
+        },
+        "description": "JSON Response structure for bulk corporate donors endpoint."
+      },
+      "HistoricalCorporateDonorsResponseSchema": {
+        "title": "HistoricalCorporateDonorsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CorporateDonorEntry"
+        },
+        "description": "JSON Response structure for historical corporate donors endpoint."
+      },
+      "HistoricalDailyPricesResponseSchema": {
+        "title": "HistoricalDailyPricesResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DailyPrice"
+        },
+        "description": "JSON Response structure for the historical daily prices endpoint."
+      },
+      "TodayDpViewResponseSchema": {
+        "title": "TodayDPViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DpShortRecord"
+        },
+        "description": "JSON Response structure for today lobbying endpoint."
+      },
+      "HistoricalDpViewResponseSchema": {
+        "title": "HistoricalDPViewResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DpShortRecord"
+        },
+        "description": "JSON Response structure for historical lobbying endpoint."
+      },
+      "PolymarketTopTradesResponseSchema": {
+        "title": "PolymarketTopTradesResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PolymarketTrade"
+        },
+        "description": "JSON Response structure for the Polymarket large/unusual trades endpoint."
+      },
+      "RecentPatentsResponseSchema": {
+        "title": "RecentPatentsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Patent"
+        },
+        "description": "JSON Response structure for recent patents endpoint."
+      },
+      "HistoricalPatentsResponseSchema": {
+        "title": "HistoricalPatentsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Patent"
+        },
+        "description": "JSON Response structure for historical patent endpoint."
+      },
+      "PatentDriftResponseSchema": {
+        "title": "PatentDriftResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PatentDrift"
+        },
+        "description": "JSON Response structure for patent drift endpoint."
+      },
+      "PatentMomentumResponseSchema": {
+        "title": "PatentMomentumResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PatentMomentum"
+        },
+        "description": "JSON Response structure for patent momentum endpoint."
+      },
+      "WarnNoticesResponseSchema": {
+        "title": "WarnNoticesResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/WarnNotice"
+        },
+        "description": "JSON Response structure for the WARN notices endpoint."
+      },
+      "AppRatingResponseSchema": {
+        "title": "AppRatingResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AppRating"
+        },
+        "description": "JSON Response structure for app rating endpoint."
+      },
+      "LiveQuiverNewsResponseSchema": {
+        "title": "LiveQuiverNewsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/LiveQuiverNewsEntry"
+        },
+        "description": "JSON Response structure for live Quiver News endpoint."
+      },
+      "EarningsDistortionScoresResponseSchema": {
+        "title": "EarningsDistortionScoresResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EarningsDistortionScore"
+        },
+        "description": "JSON Response structure for earnings distortion scores endpoint."
+      }
+    },
+    "securitySchemes": {
+      "WebPlatformTokenAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Congress",
+      "description": "Stock trades, holdings and profiles of members of Congress."
+    },
+    {
+      "name": "Trump trades",
+      "description": "Stock trades by Donald Trump."
+    },
+    {
+      "name": "Insiders and institutions",
+      "description": "Insider trades, 13F holdings, shareholders and executive pay."
+    },
+    {
+      "name": "Government contracts",
+      "description": "Federal contracts awarded to public companies."
+    },
+    {
+      "name": "Lobbying and donations",
+      "description": "Corporate lobbying, revolving door lobbyists and PAC donations."
+    },
+    {
+      "name": "Market data",
+      "description": "Daily prices, off-exchange trading and Polymarket trades."
+    },
+    {
+      "name": "Patents",
+      "description": "Patents granted to public companies, and patent-based signals."
+    },
+    {
+      "name": "Company data",
+      "description": "Layoff notices, app ratings and the Quiver newsfeed."
+    },
+    {
+      "name": "New Constructs",
+      "description": "New Constructs ratings, a separate subscription."
+    }
+  ],
+  "x-client-unused-schemas": {
+    "AllCongressViewResponse": {
+      "title": "AllCongressViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/AllCongressViewResponseItem"
+      },
+      "description": "JSON Response structure for all congress view endpoint."
+    },
+    "AppRatingResponse": {
+      "title": "AppRatingResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/AppRating"
+      },
+      "description": "JSON Response structure for app rating endpoint."
+    },
+    "BulkCongressPoliticiansResponse": {
+      "title": "BulkCongressPoliticiansResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PoliticianDetailEntry"
+      },
+      "description": "JSON Response structure for bulk congress politicians endpoint."
+    },
+    "BulkCorporateDonorsResponse": {
+      "title": "BulkCorporateDonorsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CorporateDonorEntry"
+      },
+      "description": "JSON Response structure for bulk corporate donors endpoint."
+    },
+    "EarningsDistortionScoresResponse": {
+      "title": "EarningsDistortionScoresResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/EarningsDistortionScore"
+      },
+      "description": "JSON Response structure for earnings distortion scores endpoint."
+    },
+    "Form4Response": {
+      "title": "Form4Response",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Form4Entry"
+      },
+      "description": "JSON Response structure for form4 (insiders) endpoint."
+    },
+    "HistoricalCongressViewResponse": {
+      "title": "HistoricalCongressViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CongressionalTrade"
+      },
+      "description": "JSON Response structure for historical congress view endpoint."
+    },
+    "HistoricalCorporateDonorsResponse": {
+      "title": "HistoricalCorporateDonorsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CorporateDonorEntry"
+      },
+      "description": "JSON Response structure for historical corporate donors endpoint."
+    },
+    "HistoricalDpViewResponse": {
+      "title": "HistoricalDPViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DpShortRecord"
+      },
+      "description": "JSON Response structure for historical lobbying endpoint."
+    },
+    "HistoricalDailyPricesResponse": {
+      "title": "HistoricalDailyPricesResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DailyPrice"
+      },
+      "description": "JSON Response structure for the historical daily prices endpoint."
+    },
+    "HistoricalExecCompResponse": {
+      "title": "HistoricalExecCompResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ExecCompEntry"
+      },
+      "description": "JSON Response structure for executive compensation endpoint."
+    },
+    "HistoricalGovContractsAllResponse": {
+      "title": "HistoricalGovContractsAllResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GovContractAll"
+      },
+      "description": "JSON Response structure for historical gov contracts all endpoint."
+    },
+    "HistoricalGovContractsResponse": {
+      "title": "HistoricalGovContractsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GovContract"
+      },
+      "description": "JSON Response structure for historical gov contracts endpoint."
+    },
+    "HistoricalHouseViewResponse": {
+      "title": "HistoricalHouseViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/HouseTrade"
+      },
+      "description": "Json response structure for historical house view endpoint."
+    },
+    "HistoricalLobbyingResponse": {
+      "title": "HistoricalLobbyingResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/LobbyingRecord"
+      },
+      "description": "JSON Response structure for historical lobbying endpoint."
+    },
+    "HistoricalPatentsResponse": {
+      "title": "HistoricalPatentsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Patent"
+      },
+      "description": "JSON Response structure for historical patent endpoint."
+    },
+    "HistoricalSenateViewResponse": {
+      "title": "HistoricalSenateViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/SenateTrade"
+      },
+      "description": "Json response structure for historical senate view endpoint."
+    },
+    "LiveCongressPoliticiansResponse": {
+      "title": "LiveCongressPoliticiansResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PoliticianDetailEntry"
+      },
+      "description": "JSON Response structure for live congress politicians endpoint."
+    },
+    "LiveCongressStockHoldingsResponse": {
+      "title": "LiveCongressStockHoldingsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CongressStockHolding"
+      },
+      "description": "JSON Response structure for live congress stock holdings endpoint."
+    },
+    "LiveCongressViewResponse": {
+      "title": "LiveCongressViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/CongressionalTrade"
+      },
+      "description": "JSON Response structure for live congress view endpoint."
+    },
+    "LiveQuiverNewsResponse": {
+      "title": "LiveQuiverNewsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/LiveQuiverNewsEntry"
+      },
+      "description": "JSON Response structure for live Quiver News endpoint."
+    },
+    "PatentDriftResponse": {
+      "title": "PatentDriftResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PatentDrift"
+      },
+      "description": "JSON Response structure for patent drift endpoint."
+    },
+    "PatentMomentumResponse": {
+      "title": "PatentMomentumResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PatentMomentum"
+      },
+      "description": "JSON Response structure for patent momentum endpoint."
+    },
+    "PolymarketTopTradesResponse": {
+      "title": "PolymarketTopTradesResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PolymarketTrade"
+      },
+      "description": "JSON Response structure for the Polymarket large/unusual trades endpoint."
+    },
+    "RecentGovContractsAllResponse": {
+      "title": "RecentGovContractsAllResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GovContractAll"
+      },
+      "description": "JSON Response structure for recent gov contracts all endpoint."
+    },
+    "RecentGovContractsResponse": {
+      "title": "RecentGovContractsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/GovContract"
+      },
+      "description": "JSON Response structure for recent gov contracts endpoint."
+    },
+    "RecentHouseViewResponse": {
+      "title": "RecentHouseViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RecentHouseViewResponseItem"
+      },
+      "description": "Json response structure for recent house view endpoint."
+    },
+    "RecentPatentsResponse": {
+      "title": "RecentPatentsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Patent"
+      },
+      "description": "JSON Response structure for recent patents endpoint."
+    },
+    "RecentSenateViewResponse": {
+      "title": "RecentSenateViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RecentSenateViewResponseItem"
+      },
+      "description": "Json response structure for recent senate view endpoint."
+    },
+    "RevolvingDoorResponse": {
+      "title": "RevolvingDoorResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/RevolvingDoorRecord"
+      },
+      "description": "JSON Response structure for the revolving door endpoint."
+    },
+    "Sec13FChangesResponse": {
+      "title": "SEC13FChangesResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Sec13FChangesResponseItem"
+      },
+      "description": "JSON Response structure for sec13f changes endpoint."
+    },
+    "Sec13FResponse": {
+      "title": "SEC13FResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Sec13FEntry"
+      },
+      "description": "JSON Response structure for sec13f endpoint."
+    },
+    "TodayDpViewResponse": {
+      "title": "TodayDPViewResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DpShortRecord"
+      },
+      "description": "JSON Response structure for today lobbying endpoint."
+    },
+    "TodayLobbyingResponse": {
+      "title": "TodayLobbyingResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/LobbyingRecord"
+      },
+      "description": "JSON Response structure for today lobbying endpoint."
+    },
+    "TrumpStockTradesResponse": {
+      "title": "TrumpStockTradesResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/TrumpStockTrade"
+      },
+      "description": "JSON Response structure for Trump stock trades endpoint."
+    },
+    "WarnNoticesResponse": {
+      "title": "WarnNoticesResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/WarnNotice"
+      },
+      "description": "JSON Response structure for the WARN notices endpoint."
+    },
+    "ExamplePayload": {
+      "type": "object",
+      "description": "Placeholder schema for path example refs"
+    }
+  }
+}
