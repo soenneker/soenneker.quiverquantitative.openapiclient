@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Congress;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Congresstrading;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Corporatedonors;
+using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Financials;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Trumpstocktrades;
 using System.Collections.Generic;
 using System.IO;
@@ -32,6 +33,11 @@ namespace Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk
         public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Corporatedonors.CorporatedonorsRequestBuilder Corporatedonors
         {
             get => new global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Corporatedonors.CorporatedonorsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The financials property</summary>
+        public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Financials.FinancialsRequestBuilder Financials
+        {
+            get => new global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Financials.FinancialsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The trumpstocktrades property</summary>
         public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Bulk.Trumpstocktrades.TrumpstocktradesRequestBuilder Trumpstocktrades

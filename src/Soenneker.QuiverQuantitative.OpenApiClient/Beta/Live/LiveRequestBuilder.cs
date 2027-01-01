@@ -8,6 +8,7 @@ using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Congress;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Congress_stock_holdings;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Congresstrading;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Earningsdistortionscores;
+using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Financials;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Govcontracts;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Govcontractsall;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Housetrading;
@@ -65,6 +66,11 @@ namespace Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live
         public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Earningsdistortionscores.EarningsdistortionscoresRequestBuilder Earningsdistortionscores
         {
             get => new global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Earningsdistortionscores.EarningsdistortionscoresRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The financials property</summary>
+        public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Financials.FinancialsRequestBuilder Financials
+        {
+            get => new global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Financials.FinancialsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The govcontracts property</summary>
         public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Live.Govcontracts.GovcontractsRequestBuilder Govcontracts

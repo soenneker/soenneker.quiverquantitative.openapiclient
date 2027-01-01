@@ -7,6 +7,7 @@ using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Congresstrading
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Corporatedonors;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Dailyprices;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Executivecompensation;
+using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Financials;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Govcontracts;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Govcontractsall;
 using Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Housetrading;
@@ -49,6 +50,11 @@ namespace Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical
         public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Executivecompensation.ExecutivecompensationRequestBuilder Executivecompensation
         {
             get => new global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Executivecompensation.ExecutivecompensationRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The financials property</summary>
+        public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Financials.FinancialsRequestBuilder Financials
+        {
+            get => new global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Financials.FinancialsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The govcontracts property</summary>
         public global::Soenneker.QuiverQuantitative.OpenApiClient.Beta.Historical.Govcontracts.GovcontractsRequestBuilder Govcontracts

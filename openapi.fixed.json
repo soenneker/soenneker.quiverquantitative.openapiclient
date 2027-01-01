@@ -1078,6 +1078,299 @@
         }
       }
     },
+    "/beta/historical/financials/{ticker}": {
+      "get": {
+        "tags": [
+          "Company financials"
+        ],
+        "summary": "Company Financials",
+        "description": "Returns a company\u0027s income statement, balance sheet and cash flow statement since fiscal 2020, standardized from its SEC filings (10-K, 10-Q, 20-F and 40-F). Each row is one line item for one period, newest period first.\n\n\u0060period\u0060 picks annual (the default), quarterly or trailing-twelve-month (\u0060ttm\u0060) figures; balance sheets have no TTM rows. Narrow the rows with \u0060statement\u0060, \u0060line_item\u0060 (one or more, comma-separated; see the Financials Line Items endpoint) and \u0060date_from\u0060 / \u0060date_to\u0060 (YYYYMMDD, on the period end date).\n\n**Fiscal periods.** \u0060FiscalYear\u0060 and \u0060FiscalPeriod\u0060 are the company\u0027s own labels, so use \u0060PeriodEnd\u0060 to line companies up by calendar date.\n\n**Restatements and backtests.** \u0060Value\u0060 is the latest figure, including restatements. \u0060ValueAsReported\u0060 is the figure as first published, on the \u0060Filed\u0060 date. Pass \u0060as_of\u0060 (YYYYMMDD) for point-in-time data: only figures published by that date are returned, and \u0060Value\u0060 is then the figure as first published.\n\n**Units.** Values are in the currency the company reports in, given in \u0060Unit\u0060, and are not converted. Cash outflows, such as capital expenditure and dividends, are negative.\n\n**Company types.** Banks, insurers, REITs and investment companies have their own line items; \u0060Template\u0060 says which set a company uses.\n\n**Data quality.** \u0060Estimated\u0060 marks fourth-quarter share counts and EPS, which companies don\u0027t report. \u0060FailedChecks\u0060 names any accounting check an annual or quarterly statement didn\u0027t pass, such as total assets equaling liabilities plus equity. Where a later filing changed a figure, \u0060Value\u0060 is usually the right one. When \u0060ValueAsReported\u0060 is over 100 times larger or smaller, the original filing typically had a scale error, the company changed its reporting currency, or the period holds a SPAC\u0027s own figures from before its merger. On an \u0060as_of\u0060 read, where \u0060Value\u0060 is the figure as first published, \u0060FailedChecks\u0060 includes \u0060restated_over_100x\u0060 for such figures; the check looks at later filings. EPS and share counts are adjusted for a stock split only in periods a later filing restated, so check long per-share histories for a split. Foreign filers have annual figures only.\n\nA company that reorganized under a new SEC registration is returned with its earlier history, whether you pass its ticker or its current CIK; \u0060CIK\u0060 shows which registration each row was filed under. Results are paginated with \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 5000).",
+        "operationId": "HistoricalFinancialsRetrieve",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "description": "Point-in-time date in YYYYMMDD format: only figures published by this date, as first published",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Earliest period end date, in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Latest period end date, in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "line_item",
+            "in": "query",
+            "description": "One or more line items, comma-separated, e.g. revenue,net_income",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "annual (default), quarterly or ttm (trailing twelve months)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "statement",
+            "in": "query",
+            "description": "One statement: income, balance or cashflow. All three by default",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "path",
+            "description": "Company ticker, e.g. AAPL, or its SEC CIK number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/bulk/financials": {
+      "get": {
+        "tags": [
+          "Company financials"
+        ],
+        "summary": "Financials Across Companies",
+        "description": "Returns one line item, such as revenue or net income, for every company: about 5,500 NYSE and Nasdaq companies, standardized from their SEC filings. \u0060line_item\u0060 is required; the Financials Line Items endpoint lists the names.\n\nWithout dates you get each company\u0027s latest period. With \u0060date_from\u0060 and/or \u0060date_to\u0060 (YYYYMMDD, on the period end date, up to one year apart) you get every period ending in that range. \u0060period\u0060 picks annual (the default), quarterly or trailing-twelve-month (\u0060ttm\u0060) figures; balance sheet items have no TTM figure.\n\nPass \u0060as_of\u0060 (YYYYMMDD) for a point-in-time cross-section: each company\u0027s latest figure published by that date, as first published.\n\nValues are in each company\u0027s reporting currency, given in \u0060Unit\u0060, and are not converted, so pass \u0060currency\u0060 (for example USD) before ranking companies against each other. On an \u0060as_of\u0060 read, skip rows with \u0060restated_over_100x\u0060 in \u0060FailedChecks\u0060: the figure as first published is over 100 times off the latest one, usually because of a scale error in the original filing. The other fields are described under Company Financials. Rows are sorted by ticker and paginated with \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 5000).",
+        "operationId": "BulkFinancialsRetrieve",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "description": "Point-in-time date in YYYYMMDD format: only figures published by this date, as first published",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "description": "Only companies reporting in this currency, e.g. USD",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "description": "Earliest period end date, in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "description": "Latest period end date, in YYYYMMDD format",
+            "schema": {
+              "pattern": "^[0-9]{8}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "line_item",
+            "in": "query",
+            "description": "The line item to return, e.g. revenue. Required",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "description": "annual (default), quarterly or ttm (trailing twelve months)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketFinancialsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/financials/companies": {
+      "get": {
+        "tags": [
+          "Company financials"
+        ],
+        "summary": "Financials Companies",
+        "description": "Returns the companies covered by the financials endpoints, with their CIK, tickers, statement template, reporting currency and the periods available. \u0060ticker\u0060 looks up one company by any of its share classes. A company that reorganized under a new SEC registration has one row per registration, and \u0060Active\u0060 is false for the earlier one. Results are paginated with \u0060page\u0060 (1-based) and \u0060page_size\u0060 (default and max 1000).",
+        "operationId": "LiveFinancialsCompaniesRetrieve",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Items / page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "ticker",
+            "in": "query",
+            "description": "Ticker for any given stock",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialsCompaniesResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
+    "/beta/live/financials/lineitems": {
+      "get": {
+        "tags": [
+          "Company financials"
+        ],
+        "summary": "Financials Line Items",
+        "description": "Returns the line items the financials endpoints use, with their labels and statement order. The set depends on the company\u0027s template: general, bank, insurance, reit or investment_company. Use the \u0060LineItem\u0060 names in the \u0060line_item\u0060 parameter of the other financials endpoints.",
+        "operationId": "LiveFinancialsLineitemsRetrieve",
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialsLineItemsResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "WebPlatformTokenAuth": []
+          }
+        ],
+        "x-mint": {
+          "content": "**Plan:** included in every plan, from Hobbyist up. See [Plans and data access](/plans-and-access)."
+        }
+      }
+    },
     "/beta/live/govcontracts": {
       "get": {
         "tags": [
@@ -3069,6 +3362,249 @@
         },
         "description": "Executive compensation entry."
       },
+      "FinancialsCompany": {
+        "title": "FinancialsCompany",
+        "required": [
+          "CIK",
+          "Active"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Primary ticker"
+          },
+          "CIK": {
+            "title": "Cik",
+            "type": "integer",
+            "description": "SEC CIK number"
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Company name"
+          },
+          "Tickers": {
+            "title": "Tickers",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "All tickers, including other share classes",
+            "default": []
+          },
+          "Active": {
+            "title": "Active",
+            "type": "boolean",
+            "description": "False when SEC no longer lists a ticker for this CIK, e.g. after a reorganization"
+          },
+          "Exchanges": {
+            "title": "Exchanges",
+            "type": "string",
+            "description": "Exchanges the company is listed on"
+          },
+          "SIC": {
+            "title": "Sic",
+            "type": "string",
+            "description": "SIC industry code"
+          },
+          "Industry": {
+            "title": "Industry",
+            "type": "string",
+            "description": "SIC industry description"
+          },
+          "Template": {
+            "title": "Template",
+            "type": "string",
+            "description": "Statement layout: general, bank, insurance, reit or investment_company"
+          },
+          "ReportingCurrency": {
+            "title": "Reportingcurrency",
+            "type": "string",
+            "description": "Currency the company reports in"
+          },
+          "FiscalYearEnd": {
+            "title": "Fiscalyearend",
+            "type": "string",
+            "description": "Fiscal year end as MMDD"
+          },
+          "FirstPeriodEnd": {
+            "title": "Firstperiodend",
+            "type": "string",
+            "description": "Earliest period available",
+            "format": "date"
+          },
+          "LastPeriodEnd": {
+            "title": "Lastperiodend",
+            "type": "string",
+            "description": "Latest period available",
+            "format": "date"
+          }
+        },
+        "description": "A company covered by the standardized financials."
+      },
+      "FinancialsLineItem": {
+        "title": "FinancialsLineItem",
+        "required": [
+          "Template",
+          "Statement",
+          "LineItem"
+        ],
+        "type": "object",
+        "properties": {
+          "Template": {
+            "title": "Template",
+            "type": "string",
+            "description": "Statement layout: general, bank, insurance, reit or investment_company"
+          },
+          "Statement": {
+            "title": "Statement",
+            "type": "string",
+            "description": "income, balance or cashflow"
+          },
+          "LineItem": {
+            "title": "Lineitem",
+            "type": "string",
+            "description": "Name to use in the line_item parameter"
+          },
+          "Label": {
+            "title": "Label",
+            "type": "string",
+            "description": "Label"
+          },
+          "DisplayOrder": {
+            "title": "Displayorder",
+            "type": "integer",
+            "description": "Position within the statement"
+          }
+        },
+        "description": "A line item of one statement template."
+      },
+      "FinancialsRow": {
+        "title": "FinancialsRow",
+        "required": [
+          "CIK",
+          "Statement",
+          "LineItem",
+          "FiscalYear",
+          "FiscalPeriod",
+          "PeriodEnd",
+          "Value",
+          "Estimated"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "CIK": {
+            "title": "Cik",
+            "type": "integer",
+            "description": "SEC CIK number of the company that filed the figure"
+          },
+          "Template": {
+            "title": "Template",
+            "type": "string",
+            "description": "Statement layout: general, bank, insurance, reit or investment_company"
+          },
+          "Statement": {
+            "title": "Statement",
+            "type": "string",
+            "description": "income, balance or cashflow"
+          },
+          "LineItem": {
+            "title": "Lineitem",
+            "type": "string",
+            "description": "Line item name, e.g. net_income"
+          },
+          "Label": {
+            "title": "Label",
+            "type": "string",
+            "description": "Line item label, e.g. Net Income"
+          },
+          "FiscalYear": {
+            "title": "Fiscalyear",
+            "type": "integer",
+            "description": "Fiscal year, as the company labels it"
+          },
+          "FiscalPeriod": {
+            "title": "Fiscalperiod",
+            "type": "string",
+            "description": "FY, Q1, Q2, Q3, Q4 or TTM"
+          },
+          "PeriodStart": {
+            "title": "Periodstart",
+            "type": "string",
+            "description": "First day of the period; empty for balance sheet items",
+            "format": "date"
+          },
+          "PeriodEnd": {
+            "title": "Periodend",
+            "type": "string",
+            "description": "Last day of the period, or the balance sheet date",
+            "format": "date"
+          },
+          "Value": {
+            "title": "Value",
+            "type": "number",
+            "description": "Latest figure, including restatements. With as_of, the figure as first published"
+          },
+          "ValueAsReported": {
+            "title": "Valueasreported",
+            "type": "number",
+            "description": "Figure as first published"
+          },
+          "Unit": {
+            "title": "Unit",
+            "type": "string",
+            "description": "Currency code, shares, or currency per share, e.g. USD/shares"
+          },
+          "Estimated": {
+            "title": "Estimated",
+            "type": "boolean",
+            "description": "True for fourth-quarter share counts and EPS, which are approximated"
+          },
+          "Method": {
+            "title": "Method",
+            "type": "string",
+            "description": "How the figure was obtained: reported (as filed), ytd_diff, fy_minus_9m or fy_minus_q123 (a quarter derived from longer periods), ttm, fy_balance, computed or derived (from other line items), q4_wavg or q4_eps (estimated)"
+          },
+          "Source": {
+            "title": "Source",
+            "type": "string",
+            "description": "XBRL tag the figure was read from, or the formula it was derived with"
+          },
+          "Filed": {
+            "title": "Filed",
+            "type": "string",
+            "description": "Date the figure was first published",
+            "format": "date"
+          },
+          "Accession": {
+            "title": "Accession",
+            "type": "string",
+            "description": "SEC accession number of the filing that first published the figure"
+          },
+          "FilingURL": {
+            "title": "Filingurl",
+            "type": "string",
+            "description": "Link to that filing on SEC EDGAR"
+          },
+          "FailedChecks": {
+            "title": "Failedchecks",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accounting checks this statement did not pass for the period. On as_of reads, also restated_over_100x when ValueAsReported is over 100 times larger or smaller than the latest figure",
+            "default": []
+          }
+        },
+        "description": "One line item of one company\u0027s statement for one period."
+      },
       "Form4Entry": {
         "title": "Form4Entry",
         "required": [
@@ -3540,6 +4076,135 @@
           }
         },
         "description": "Lobbying information."
+      },
+      "MarketFinancialsRow": {
+        "title": "MarketFinancialsRow",
+        "required": [
+          "CIK",
+          "Statement",
+          "LineItem",
+          "FiscalYear",
+          "FiscalPeriod",
+          "PeriodEnd",
+          "Value",
+          "Estimated"
+        ],
+        "type": "object",
+        "properties": {
+          "Ticker": {
+            "title": "Ticker",
+            "type": "string",
+            "description": "Company ticker"
+          },
+          "CIK": {
+            "title": "Cik",
+            "type": "integer",
+            "description": "SEC CIK number of the company that filed the figure"
+          },
+          "Template": {
+            "title": "Template",
+            "type": "string",
+            "description": "Statement layout: general, bank, insurance, reit or investment_company"
+          },
+          "Statement": {
+            "title": "Statement",
+            "type": "string",
+            "description": "income, balance or cashflow"
+          },
+          "LineItem": {
+            "title": "Lineitem",
+            "type": "string",
+            "description": "Line item name, e.g. net_income"
+          },
+          "Label": {
+            "title": "Label",
+            "type": "string",
+            "description": "Line item label, e.g. Net Income"
+          },
+          "FiscalYear": {
+            "title": "Fiscalyear",
+            "type": "integer",
+            "description": "Fiscal year, as the company labels it"
+          },
+          "FiscalPeriod": {
+            "title": "Fiscalperiod",
+            "type": "string",
+            "description": "FY, Q1, Q2, Q3, Q4 or TTM"
+          },
+          "PeriodStart": {
+            "title": "Periodstart",
+            "type": "string",
+            "description": "First day of the period; empty for balance sheet items",
+            "format": "date"
+          },
+          "PeriodEnd": {
+            "title": "Periodend",
+            "type": "string",
+            "description": "Last day of the period, or the balance sheet date",
+            "format": "date"
+          },
+          "Value": {
+            "title": "Value",
+            "type": "number",
+            "description": "Latest figure, including restatements. With as_of, the figure as first published"
+          },
+          "ValueAsReported": {
+            "title": "Valueasreported",
+            "type": "number",
+            "description": "Figure as first published"
+          },
+          "Unit": {
+            "title": "Unit",
+            "type": "string",
+            "description": "Currency code, shares, or currency per share, e.g. USD/shares"
+          },
+          "Estimated": {
+            "title": "Estimated",
+            "type": "boolean",
+            "description": "True for fourth-quarter share counts and EPS, which are approximated"
+          },
+          "Method": {
+            "title": "Method",
+            "type": "string",
+            "description": "How the figure was obtained: reported (as filed), ytd_diff, fy_minus_9m or fy_minus_q123 (a quarter derived from longer periods), ttm, fy_balance, computed or derived (from other line items), q4_wavg or q4_eps (estimated)"
+          },
+          "Source": {
+            "title": "Source",
+            "type": "string",
+            "description": "XBRL tag the figure was read from, or the formula it was derived with"
+          },
+          "Filed": {
+            "title": "Filed",
+            "type": "string",
+            "description": "Date the figure was first published",
+            "format": "date"
+          },
+          "Accession": {
+            "title": "Accession",
+            "type": "string",
+            "description": "SEC accession number of the filing that first published the figure"
+          },
+          "FilingURL": {
+            "title": "Filingurl",
+            "type": "string",
+            "description": "Link to that filing on SEC EDGAR"
+          },
+          "FailedChecks": {
+            "title": "Failedchecks",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accounting checks this statement did not pass for the period. On as_of reads, also restated_over_100x when ValueAsReported is over 100 times larger or smaller than the latest figure",
+            "default": []
+          },
+          "Name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Company name"
+          }
+        },
+        "description": "A line item of one company, in a list across companies."
       },
       "Patent": {
         "title": "Patent",
@@ -4663,6 +5328,38 @@
         },
         "description": "JSON Response structure for executive compensation endpoint."
       },
+      "FinancialsResponseSchema": {
+        "title": "FinancialsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/FinancialsRow"
+        },
+        "description": "JSON Response structure for one company\u0027s financials."
+      },
+      "MarketFinancialsResponseSchema": {
+        "title": "MarketFinancialsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MarketFinancialsRow"
+        },
+        "description": "JSON Response structure for one line item across companies."
+      },
+      "FinancialsCompaniesResponseSchema": {
+        "title": "FinancialsCompaniesResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/FinancialsCompany"
+        },
+        "description": "JSON Response structure for the companies with financials."
+      },
+      "FinancialsLineItemsResponseSchema": {
+        "title": "FinancialsLineItemsResponse",
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/FinancialsLineItem"
+        },
+        "description": "JSON Response structure for the financials line items."
+      },
       "RecentGovContractsResponseSchema": {
         "title": "RecentGovContractsResponse",
         "type": "array",
@@ -4853,6 +5550,10 @@
       "description": "Insider trades, 13F holdings, shareholders and executive pay."
     },
     {
+      "name": "Company financials",
+      "description": "Income statements, balance sheets and cash flows from SEC filings."
+    },
+    {
       "name": "Government contracts",
       "description": "Federal contracts awarded to public companies."
     },
@@ -4917,6 +5618,30 @@
         "$ref": "#/components/schemas/EarningsDistortionScore"
       },
       "description": "JSON Response structure for earnings distortion scores endpoint."
+    },
+    "FinancialsCompaniesResponse": {
+      "title": "FinancialsCompaniesResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/FinancialsCompany"
+      },
+      "description": "JSON Response structure for the companies with financials."
+    },
+    "FinancialsLineItemsResponse": {
+      "title": "FinancialsLineItemsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/FinancialsLineItem"
+      },
+      "description": "JSON Response structure for the financials line items."
+    },
+    "FinancialsResponse": {
+      "title": "FinancialsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/FinancialsRow"
+      },
+      "description": "JSON Response structure for one company\u0027s financials."
     },
     "Form4Response": {
       "title": "Form4Response",
@@ -5045,6 +5770,14 @@
         "$ref": "#/components/schemas/LiveQuiverNewsEntry"
       },
       "description": "JSON Response structure for live Quiver News endpoint."
+    },
+    "MarketFinancialsResponse": {
+      "title": "MarketFinancialsResponse",
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/MarketFinancialsRow"
+      },
+      "description": "JSON Response structure for one line item across companies."
     },
     "PatentDriftResponse": {
       "title": "PatentDriftResponse",
